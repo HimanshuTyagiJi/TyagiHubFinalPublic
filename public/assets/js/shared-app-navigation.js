@@ -37,7 +37,7 @@
     var p = location.pathname;
     var active = 'home';
     if (p.indexOf('/tools') !== -1) active = 'tools';
-    else if (p.indexOf('/articles') !== -1) active = 'articles';
+    else if (p.indexOf('/articles') !== -1 || /^\/(?:hi\/)?guides(?:\/|$)/.test(p)) active = 'articles';
     else if (p.indexOf('/shield') !== -1) active = 'safety';
     else if (p.indexOf('/learn') !== -1 || p.indexOf('/formulas') !== -1 || p.indexOf('/chemistry') !== -1 || p.indexOf('/physics') !== -1) active = 'formulas';
     var el = document.querySelector('#app-bottom-nav [data-nav="' + active + '"]');

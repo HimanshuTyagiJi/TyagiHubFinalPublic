@@ -1,146 +1,155 @@
 document.addEventListener("DOMContentLoaded", () => {
     const searchInput = document.getElementById("discover-search");
     const postWrapper = document.getElementById("post-wrapper");
-    const categoryButtons = document.querySelectorAll(".discover-cat-btn");
+    const categoryButtons = [...document.querySelectorAll(".discover-cat-btn")];
     const paginationNav = document.getElementById("pagination-nav");
+    if (!searchInput || !postWrapper || !paginationNav) return;
 
-    let allPosts = [];
+    const isHindi = (document.documentElement.lang || "en") === "hi";
+    const baseUrl = (window.siteBaseUrl || "https://tyagihub.in").replace(/\/$/, "");
+    const labels = isHindi ? {
+        read: "आर्टिकल पढ़ें", readLabel: "पूरा आर्टिकल पढ़ें: ", share: "शेयर करें: ",
+        empty: "कोई आर्टिकल नहीं मिला", emptyHelp: "खोज शब्द या कैटेगरी बदलकर फिर प्रयास करें।",
+        prev: "पिछला पेज", next: "अगला पेज", copied: "लिंक कॉपी हो गया", copyPrompt: "आर्टिकल का लिंक कॉपी करें:"
+    } : {
+        read: "Read Article", readLabel: "Read full article: ", share: "Share article: ",
+        empty: "No articles found", emptyHelp: "Try adjusting your search or category filters.",
+        prev: "Previous page", next: "Next page", copied: "Link copied", copyPrompt: "Copy the article link:"
+    };
     const POSTS_PER_PAGE = 25;
+    const originalCards = [...postWrapper.querySelectorAll(".js-post")];
+    const validCategories = new Set(categoryButtons.map(btn => btn.dataset.cat));
+    let allPosts = null;
+    let loadingPromise = null;
     let currentPage = 1;
     let currentCategory = "all";
     let searchQuery = "";
-    
-    // Check if we are on a static paginated page by looking at the URL
-    // e.g., /discover/page2/
-    let isStaticPage = window.location.pathname.includes('/page');
-    let hasLoadedData = false;
-    let searchActive = false;
-    let filterActive = false;
 
-    // Get URL parameters for initial load
-    const urlParams = new URLSearchParams(window.location.search);
-    const catParam = urlParams.get("category");
-    if (catParam) {
-        currentCategory = catParam.toLowerCase();
-        filterActive = true;
-    }
+    const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[c]);
+    const siteUrl = value => {
+        try { return new URL(value || "/", baseUrl + "/").href; }
+        catch (_) { return baseUrl + "/"; }
+    };
+    const postCategories = p => Array.isArray(p.categories) ? p.categories :
+        [p.categories || p.category || "technology"];
+    const normalizeCategory = value => validCategories.has(value) ? value : "all";
+    const readCategory = () => normalizeCategory((new URLSearchParams(location.search).get("category") || "all").toLowerCase());
 
     async function loadDiscoverData() {
-        if (hasLoadedData) return;
-        try {
-            // Get base URL for fetching
-            const baseUrl = (typeof window.siteBaseUrl !== 'undefined' && window.siteBaseUrl) ? window.siteBaseUrl : 'https://tyagihub.in';
-            const response = await fetch(`${baseUrl}/posts.json`);
-            if (!response.ok) throw new Error("Failed to load posts.json");
-            const data = await response.json();
-            
-            // Sort by date descending
-            allPosts = data.sort((a, b) => new Date(b.date) - new Date(a.date));
-            hasLoadedData = true;
-            
-            // Only render if we actually have active filters or search
-            // This preserves the statically generated HTML for normal page loads
-            if (searchActive || filterActive) {
-                renderPosts();
-            }
-        } catch (error) {
-            console.error("Error loading discover posts:", error);
+        if (allPosts) return true;
+        if (!loadingPromise) {
+            loadingPromise = (async () => {
+                try {
+                    const response = await fetch(baseUrl + "/posts.json");
+                    if (!response.ok) throw new Error("Failed to load posts.json");
+                    const data = await response.json();
+                    if (!Array.isArray(data)) throw new Error("Invalid posts feed");
+                    // The shared feed can contain the same shield article twice.
+                    // A guide must appear only once per language and canonical URL.
+                    const uniquePosts = new Map();
+                    for (const post of data) {
+                        if (post && post.lang === (isHindi ? "hi" : "en") && post.url && !uniquePosts.has(post.url)) {
+                            uniquePosts.set(post.url, post);
+                        }
+                    }
+                    allPosts = [...uniquePosts.values()].sort((a, b) =>
+                        (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+                    return true;
+                } catch (error) {
+                    console.error("Error loading discover posts:", error);
+                    return false;
+                } finally {
+                    loadingPromise = null;
+                }
+            })();
         }
+        return loadingPromise;
+    }
+
+    function emptyState() {
+        return '<div class="no-results-state" style="grid-column:1/-1;text-align:center;padding:40px;">' +
+            '<h3>' + labels.empty + '</h3><p>' + labels.emptyHelp + '</p></div>';
+    }
+
+    // If loading the JSON fails, keep the already-rendered articles usable.
+    function renderStaticFallback() {
+        const q = searchQuery.toLowerCase();
+        let shown = 0;
+        postWrapper.replaceChildren(...originalCards);
+        originalCards.forEach(card => {
+            const matchesCategory = currentCategory === "all" || card.dataset.categories === currentCategory;
+            const matchesSearch = !q || card.textContent.toLowerCase().includes(q);
+            card.hidden = !(matchesCategory && matchesSearch);
+            card.style.display = card.hidden ? "none" : "";
+            if (!card.hidden) shown++;
+        });
+        if (!shown) postWrapper.insertAdjacentHTML("beforeend", emptyState());
+        paginationNav.innerHTML = "";
     }
 
     function renderPosts() {
-        if (!hasLoadedData) return;
-        
-        const currentLang = document.documentElement.lang || document.querySelector('.js-post')?.getAttribute('data-lang') || 'en';
-        let filtered = allPosts.filter(p => p.lang === currentLang);
-
-        // 1. Category Filter
-        if (currentCategory !== "all") {
-            filtered = filtered.filter(p => {
-                let pCats = p.categories || [];
-                if (typeof pCats === 'string') pCats = [pCats];
-                return pCats.some(c => c.toLowerCase() === currentCategory);
-            });
-        }
-
-        // 2. Search Filter
-        if (searchQuery) {
-            const q = searchQuery.toLowerCase();
-            filtered = filtered.filter(p => {
-                const titleMatch = (p.title || "").toLowerCase().includes(q);
-                const descMatch = (p.description || "").toLowerCase().includes(q);
-                return titleMatch || descMatch;
-            });
-        }
-
-        // 3. Pagination
+        if (!allPosts) return renderStaticFallback();
+        const q = searchQuery.toLowerCase();
+        const filtered = allPosts.filter(post => {
+            const matchesCategory = currentCategory === "all" ||
+                postCategories(post).some(cat => String(cat).toLowerCase() === currentCategory);
+            const matchesSearch = !q || (post.title || "").toLowerCase().includes(q) ||
+                (post.description || "").toLowerCase().includes(q);
+            return matchesCategory && matchesSearch;
+        });
         const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE) || 1;
-        if (currentPage > totalPages) currentPage = totalPages;
-        
-        const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
-        const endIndex = startIndex + POSTS_PER_PAGE;
-        const pagePosts = filtered.slice(startIndex, endIndex);
-        
-        // Get base URL for rendering links
-        const baseUrl = (typeof window.siteBaseUrl !== 'undefined' && window.siteBaseUrl) ? window.siteBaseUrl : 'https://tyagihub.in';
+        currentPage = Math.min(Math.max(1, currentPage), totalPages);
+        const pagePosts = filtered.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
 
-        // 4. Render HTML
         if (pagePosts.length === 0) {
-            postWrapper.innerHTML = `
-                <div class="no-results-state" style="grid-column: 1 / -1; text-align: center; padding: 40px;">
-                    <h3>No articles found</h3>
-                    <p>Try adjusting your search or category filters.</p>
-                </div>
-            `;
+            postWrapper.innerHTML = emptyState();
             paginationNav.innerHTML = "";
             return;
         }
 
-        let html = "";
-        pagePosts.forEach(post => {
-            const displayCat = post.display_chip || "Technology";
-            const pDate = post.date || "";
-            const catSlug = Array.isArray(post.categories) ? post.categories[0] : post.category || 'technology';
-            
-            html += `
-            <div class="discover-blog-card js-post" data-lang="${post.lang}" data-categories="${catSlug}" data-post-url="${post.url}">
+        postWrapper.innerHTML = pagePosts.map(post => {
+            const title = escapeHtml(post.title);
+            const author = escapeHtml(post.author);
+            const catSlug = escapeHtml(postCategories(post)[0]);
+            const displayCat = escapeHtml(post.display_chip || (isHindi ? "टेक्नोलॉजी" : "Technology"));
+            const articleUrl = escapeHtml(siteUrl(post.url));
+            const imageUrl = escapeHtml(siteUrl(post.image || "/assets/images/logo.png"));
+            const authorUrl = escapeHtml(baseUrl + "/profile/?author=" + encodeURIComponent(post.author || ""));
+            return `
+            <div class="discover-blog-card js-post" data-lang="${isHindi ? "hi" : "en"}" data-categories="${catSlug}" data-post-url="${escapeHtml(post.url)}">
                 <div class="discover-card-thumb">
-                    <a href="${baseUrl}${post.url}" aria-label="${post.title}" tabindex="-1">
-                        <img src="${baseUrl}${post.image}" alt="${post.title} - TyagiHub" title="${post.title} - TyagiHub" loading="lazy" width="354" height="236">
+                    <a href="${articleUrl}" aria-label="${title}" tabindex="-1">
+                        <img src="${imageUrl}" alt="${title} - TyagiHub" title="${title} - TyagiHub" loading="lazy" width="354" height="236">
                     </a>
                 </div>
                 <div class="discover-card-body">
                     <div class="card-meta-line">
-                        <span><i class="fa-regular fa-calendar"></i> ${pDate}</span>
+                        <span><i class="fa-regular fa-calendar"></i> ${escapeHtml(post.date)}</span>
                         <span>•</span>
                         <a href="${baseUrl}/categories/?category=${catSlug}">🧠 ${displayCat}</a>
                         <span>•</span>
-                        <a href="${baseUrl}/profile/?author=himanshutyagi">👤 ${post.author}</a>
+                        <a href="${authorUrl}">👤 ${author}</a>
                     </div>
                     <h2 class="discover-card-title">
-                        <a href="${baseUrl}${post.url}" class="card-stretched-link" aria-label="${post.title}">${post.title}</a>
+                        <a href="${articleUrl}" class="card-stretched-link" aria-label="${title}">${title}</a>
                     </h2>
-                    <p class="discover-card-desc">
-                        ${post.description}
-                    </p>
+                    <p class="discover-card-desc">${escapeHtml(post.description)}</p>
                     <div class="discover-card-actions">
-                        <a href="${baseUrl}${post.url}" class="discover-action-btn discover-btn-read" aria-label="Read full article: ${post.title}">
-                            <span><span class="sr-only">${post.title} </span>Read Article</span>
+                        <a href="${articleUrl}" class="discover-action-btn discover-btn-read" aria-label="${labels.readLabel}${title}">
+                            <span><span class="sr-only">${title} </span>${labels.read}</span>
                         </a>
+                        <button type="button" class="discover-action-btn discover-btn-share" aria-label="${labels.share}${title}">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                        </button>
                     </div>
                 </div>
             </div>`;
-        });
-        
-        postWrapper.innerHTML = html;
+        }).join("");
         renderPagination(totalPages);
-        
-        // Hide static pagination if we are rendering JS pagination
-        const staticPagination = document.querySelector('.static-pagination');
-        if (staticPagination) {
-            staticPagination.style.display = 'none';
-        }
-        paginationNav.style.display = 'flex';
+        const staticPagination = document.querySelector(".static-pagination");
+        if (staticPagination) staticPagination.style.display = "none";
     }
 
     function renderPagination(totalPages) {
@@ -148,133 +157,101 @@ document.addEventListener("DOMContentLoaded", () => {
             paginationNav.innerHTML = "";
             return;
         }
-        
-        let html = "";
-        
-        // Prev button
-        if (currentPage > 1) {
-            html += `<button class="page-btn" data-page="${currentPage - 1}"><i class="fa-solid fa-chevron-left"></i></button>`;
-        } else {
-            html += `<button class="page-btn disabled" disabled><i class="fa-solid fa-chevron-left"></i></button>`;
-        }
-        
-        // Page numbers
+        let html = `<button type="button" class="page-btn" aria-label="${labels.prev}" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>‹</button>`;
         for (let i = 1; i <= totalPages; i++) {
-            // Logic for ellipsis
-            if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
-                if (i === currentPage) {
-                    html += `<button class="page-btn active" data-page="${i}">${i}</button>`;
-                } else {
-                    html += `<button class="page-btn" data-page="${i}">${i}</button>`;
-                }
-            } else if (i === currentPage - 2 || i === currentPage + 2) {
-                html += `<span class="page-dots">...</span>`;
+            if (i === 1 || i === totalPages || Math.abs(i - currentPage) <= 1) {
+                html += `<button type="button" class="page-btn${i === currentPage ? " active" : ""}" data-page="${i}" ${i === currentPage ? 'aria-current="page"' : ""}>${i}</button>`;
+            } else if (Math.abs(i - currentPage) === 2) {
+                html += '<span class="page-dots">…</span>';
             }
         }
-        
-        // Next button
-        if (currentPage < totalPages) {
-            html += `<button class="page-btn" data-page="${currentPage + 1}"><i class="fa-solid fa-chevron-right"></i></button>`;
-        } else {
-            html += `<button class="page-btn disabled" disabled><i class="fa-solid fa-chevron-right"></i></button>`;
-        }
-        
+        html += `<button type="button" class="page-btn" aria-label="${labels.next}" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>›</button>`;
         paginationNav.innerHTML = html;
-        
-        // Add click events to pagination buttons
-        const pageButtons = paginationNav.querySelectorAll(".page-btn:not(.disabled)");
-        pageButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                currentPage = parseInt(btn.getAttribute("data-page"));
-                renderPosts();
-                document.querySelector('.discover-feed-section').scrollIntoView({ behavior: 'smooth' });
-            });
-        });
+        paginationNav.style.display = "flex";
     }
 
     function updateCategoryButtons() {
         categoryButtons.forEach(btn => {
-            if (btn.getAttribute("data-cat") === currentCategory) {
-                btn.classList.add("active");
-            } else {
-                btn.classList.remove("active");
-            }
+            const active = btn.dataset.cat === currentCategory;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-pressed", String(active));
         });
     }
 
-    // Event Listeners
-    if (searchInput) {
-        searchInput.addEventListener("input", (e) => {
-            searchQuery = e.target.value.trim();
-            currentPage = 1;
-            
-            if (searchQuery.length > 0) {
-                searchActive = true;
-                if (!hasLoadedData) {
-                    loadDiscoverData(); // Load on demand if not loaded yet
-                } else {
-                    renderPosts();
-                }
-            } else if (searchQuery.length === 0 && !filterActive) {
-                searchActive = false;
-                // Only reload if we are not already on a static page showing correct content
-                if (isStaticPage) {
-                    window.location.reload();
-                } else {
-                    window.location.reload(); 
-                }
-            } else {
-                renderPosts();
-            }
-        });
+    async function refreshPosts() {
+        await loadDiscoverData();
+        renderPosts();
     }
+
+    searchInput.addEventListener("input", () => {
+        searchQuery = searchInput.value.trim();
+        currentPage = 1;
+        refreshPosts();
+    });
 
     categoryButtons.forEach(btn => {
-        // Remove standard onclick attributes since we are handling it dynamically
-        btn.removeAttribute("onclick");
-        
-        btn.addEventListener("click", (e) => {
-            e.preventDefault();
-            const cat = btn.getAttribute("data-cat");
-            
-            // If clicking same category, deselect (back to all)
-            if (currentCategory === cat && cat !== "all") {
-                currentCategory = "all";
-                filterActive = false;
-            } else {
-                currentCategory = cat;
-                filterActive = (cat !== "all");
-            }
-            
+        btn.addEventListener("click", () => {
+            const cat = normalizeCategory(btn.dataset.cat);
+            currentCategory = currentCategory === cat && cat !== "all" ? "all" : cat;
             currentPage = 1;
             updateCategoryButtons();
-            
-            // Update URL parameters without reloading
-            const url = new URL(window.location);
-            if (currentCategory === "all") {
-                url.searchParams.delete('category');
-            } else {
-                url.searchParams.set('category', currentCategory);
-            }
-            window.history.pushState({}, '', url);
-            
-            if (filterActive || searchActive) {
-                if (!hasLoadedData) {
-                    loadDiscoverData();
-                } else {
-                    renderPosts();
-                }
-            } else {
-                // If no filters active, reload to show static content
-                window.location.href = window.location.pathname;
-            }
+            const url = new URL(location.href);
+            if (currentCategory === "all") url.searchParams.delete("category");
+            else url.searchParams.set("category", currentCategory);
+            if (url.href !== location.href) history.pushState({}, "", url);
+            refreshPosts();
         });
     });
 
-    // Handle initial state
+    paginationNav.addEventListener("click", event => {
+        const btn = event.target.closest("button[data-page]");
+        if (!btn || btn.disabled || !allPosts) return;
+        const page = Number(btn.dataset.page);
+        if (!Number.isInteger(page) || page < 1) return;
+        currentPage = page;
+        renderPosts();
+        document.querySelector(".discover-feed-section")?.scrollIntoView({ behavior: "smooth" });
+    });
+
+    window.addEventListener("popstate", () => {
+        currentCategory = readCategory();
+        currentPage = 1;
+        updateCategoryButtons();
+        refreshPosts();
+    });
+
+    // The same share control works on the initial cards and filtered results.
+    postWrapper.addEventListener("click", async event => {
+        const button = event.target.closest(".discover-btn-share");
+        if (!button) return;
+        event.preventDefault();
+        const articleLink = button.closest(".js-post")?.querySelector(".discover-card-title a");
+        if (!articleLink) return;
+        const title = articleLink.textContent.trim();
+        const url = articleLink.href;
+        if (typeof navigator.share === "function") {
+            try { await navigator.share({ title, url }); return; }
+            catch (error) { if (error?.name === "AbortError") return; }
+        }
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+            await navigator.clipboard.writeText(url);
+            const previous = button.innerHTML;
+            const previousLabel = button.getAttribute("aria-label");
+            button.textContent = "✓";
+            button.setAttribute("aria-label", labels.copied);
+            button.title = labels.copied;
+            setTimeout(() => {
+                button.innerHTML = previous;
+                button.setAttribute("aria-label", previousLabel);
+                button.title = "";
+            }, 1600);
+        } catch (_) {
+            window.prompt(labels.copyPrompt, url);
+        }
+    });
+
+    currentCategory = readCategory();
     updateCategoryButtons();
-    if (filterActive) {
-        // If there's a filter in URL on load, we must load JSON and render
-        loadDiscoverData();
-    }
+    if (currentCategory !== "all") refreshPosts();
 });

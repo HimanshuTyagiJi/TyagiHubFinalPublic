@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -35,6 +35,32 @@ jobs:
       - name: Build Custom Jekyll
         run: |
           node build.js
+
+      - name: Back up generated public files to public repository
+        uses: actions/checkout@v4
+        with:
+          repository: HimanshuTyagiJi/TyagiHubFinalPublic
+          ref: main
+          path: public-repo
+          token: ${{ github.token }}
+          persist-credentials: true
+
+      - name: Sync public folder into public repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public-repo/public
+          rsync -a --delete ./public/ ./public-repo/public/
+          cd public-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A public/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync generated public website"
+            git push origin HEAD:main
+          else
+            echo "Generated public files are already up to date."
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

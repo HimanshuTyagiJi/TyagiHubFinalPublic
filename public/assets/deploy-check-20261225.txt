@@ -1,0 +1,4 @@
+TYAGIHUB-MAIN-DEPLOY-CHECK-20261225-01
+Source: TyagiHubFinalPrivate/main
+Expected build output: /assets/deploy-check-20261225.txt
+Purpose: verify Public repository and Cloudflare deployment.

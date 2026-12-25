@@ -1,0 +1,95 @@
+/* Common styling for the five non-PDF Tools category pages.
+   Website content and FAQ remain visible; only App mode becomes a compact tool picker. */
+.tools-category-app-intro {display:none;}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) {
+  padding-top:0 !important;
+  padding-bottom:16px;
+  min-height:0;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) > .container {
+  display:block !important;
+  width:100% !important;
+  max-width:920px !important;
+  padding:10px 12px 20px !important;
+  margin:0 auto !important;
+  box-sizing:border-box !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .category-intro {
+  margin-bottom:14px !important;
+  padding:10px 6px 0;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .category-intro h1 {
+  font-size:21px !important;
+  margin-bottom:6px !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .category-intro > p:not(.tools-category-app-intro) {display:none !important;}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tools-category-app-intro {
+  display:block !important;
+  font-size:13px !important;
+  line-height:1.45 !important;
+  color:var(--clr-text-2,#475569) !important;
+  margin:0 !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tools-content,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) #tools-container,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .th-category-block {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  margin-left:0 !important;
+  margin-right:0 !important;
+  padding:0 !important;
+  box-sizing:border-box !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .th-category-hero {display:none !important;}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tools-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:12px !important;
+  max-width:100% !important;
+  width:100% !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tools-grid > .tool-item {
+  width:100% !important;
+  min-width:0 !important;
+  min-height:0 !important;
+  padding:14px 10px !important;
+  gap:9px !important;
+  border-radius:13px !important;
+  justify-content:center !important;
+  box-sizing:border-box !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__icon {
+  width:40px !important;
+  height:40px !important;
+  margin:0 auto !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__icon svg {
+  width:23px !important;
+  height:23px !important;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__content {width:100%;min-width:0;}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__name {
+  font-size:12.5px !important;
+  line-height:1.35 !important;
+  text-align:center !important;
+  overflow-wrap:anywhere;
+}
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__desc,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__btn,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item__star,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .category-guide,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .category-faq,
+html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .ic-faq-group {display:none !important;}
+/* Accessible keyboard outline for browser visitors. */
+.tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tool-item:focus-visible {
+  outline:3px solid #2563eb;
+  outline-offset:3px;
+}
+@media (min-width:680px) {
+  html.is-app .tools-page:is([data-page="image"],[data-page="text"],[data-page="security"],[data-page="convert"],[data-page="utilities"]) .tools-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  }
+}

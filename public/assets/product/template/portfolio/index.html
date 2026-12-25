@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index,follow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Personal Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+    }
+    
+    header {
+      padding: 40px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #30363d;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    
+    .nav-links a {
+      color: #c9d1d9;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: #58a6ff;
+    }
+    
+    .hero {
+      padding: 100px 10%;
+      text-align: left;
+    }
+    
+    .hero h1 {
+      font-size: 64px;
+      margin-bottom: 20px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    
+    .hero p {
+      font-size: 20px;
+      max-width: 600px;
+      margin-bottom: 40px;
+      color: #8b949e;
+    }
+    
+    .btn {
+      padding: 15px 30px;
+      background: #238636;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    
+    .btn:hover {
+      background: #2ea043;
+    }
+    
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 50px 10%;
+    }
+    
+    .card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+      padding: 30px;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #58a6ff;
+    }
+    
+    .card h3 {
+      font-size: 24px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 40px;
+      border-top: 1px solid #30363d;
+      color: #8b949e;
+      margin-top: 50px;
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 40px; }
+      header { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">Dev.Portfolio</a>
+    <div class="nav-links">
+      <a href="#">About</a>
+      <a href="#">Projects</a>
+      <a href="#">Contact</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Building digital<br>products, brands,<br>and experience.</h1>
+    <p>A Minimalist Portfolio Template designed for developers and designers to showcase their work cleanly and effectively.</p>
+    <a href="#" class="btn">View My Work</a>
+  </section>
+
+  <section class="portfolio-grid">
+    <div class="card">
+      <h3>Fintech App</h3>
+      <p>A modern financial dashboard with real-time data visualization built with React.</p>
+    </div>
+    <div class="card">
+      <h3>E-Commerce</h3>
+      <p>High-performance headless e-commerce frontend powered by Next.js and Tailwind.</p>
+    </div>
+    <div class="card">
+      <h3>AI Platform</h3>
+      <p>Sleek UI/UX for a generative AI tool, featuring dark mode and smooth animations.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Minimal Portfolio Template. Free for personal use.</p>
+  </footer>
+
+</body>
+</html>

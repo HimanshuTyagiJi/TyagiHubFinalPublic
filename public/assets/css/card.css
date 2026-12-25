@@ -1,0 +1,238 @@
+/* ============================================================
+   CARD COMPONENT - All variants
+   Har page pe kaam aane wala universal card system
+   ============================================================ */
+
+/* ---- BASE CARD ---- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 250px;
+  gap: 0.5rem;
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: inherit;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow);
+  border-color: var(--accent-color);
+}
+
+/* ---- CARD ELEMENTS ---- */
+.card__icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.card__title {
+  font-size: var(--fs-md, 1.1rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+  line-height: 1.45;
+}
+
+.card__desc {
+  font-size: var(--fs-base, 1rem); /* Base 16px for all card descriptions */
+  color: var(--text-secondary);
+  margin-bottom: 0;
+  line-height: 1.6;
+  flex-grow: 1;   /* desc grows → button neeche push hota hai */
+}
+
+.card__count {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  background: var(--accent-color-transparent, rgba(0,95,97,0.1));
+  padding: 3px 10px;
+  border-radius: 25px;
+  display: inline-block;
+}
+
+.card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card__arrow {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+  flex-shrink: 0;
+  opacity: 0.5;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover .card__arrow {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* ---- CARD BUTTON ---- */
+.card__btn,
+.card-btn {
+  display: inline-block;
+  align-self: center;          /* horizontally center */
+  text-align: center;
+  margin-top: auto;            /* push to bottom always */
+  padding: 0.55rem 1.75rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: var(--fs-sm, 0.95rem); /* Buttons at 15px */
+  background: var(--accent-color);
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.card__btn:hover,
+.card-btn:hover {
+  background: var(--accent-color-hover, var(--accent-color));
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* ---- VARIANT: Horizontal Card (icon left + content + arrow right) ---- */
+/* Use class: card card--horizontal */
+.card--horizontal {
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  min-height: auto;
+}
+
+.card--horizontal .card__icon {
+  font-size: 2rem;
+  margin-bottom: 0;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.card--horizontal .card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card--horizontal .card__title {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+.card--horizontal .card__desc {
+  font-size: 0.8rem;
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.card--horizontal .card__count {
+  font-size: 0.72rem;
+}
+
+/* ---- VARIANT: Dark / Featured Card (gradient background) ---- */
+/* Use class: card card--dark */
+.card--dark {
+  background: linear-gradient(135deg, var(--card-dark-from, #1e293b) 0%, var(--card-dark-to, #0f172a) 100%);
+  border-color: transparent;
+  color: #fff;
+  text-align: center;
+  align-items: center;
+  padding: 2.5rem 2rem;
+  gap: 1rem;
+}
+
+.card--dark .card__title {
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 0;
+}
+
+.card--dark .card__desc {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  max-width: 55ch;
+  margin-bottom: 0;
+}
+
+.card--dark .card__btn,
+.card--dark .card-btn {
+  background: var(--accent-color);
+  padding: 0.65rem 2rem;
+  font-size: 0.95rem;
+}
+
+/* Badge/Tag inside dark card */
+.card__tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 4px 12px;
+  border-radius: 25px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+/* ---- VARIANT: Affair / Meta Card (category + date row on top) ---- */
+/* Use class: card card--affair */
+.card__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.card__meta-tag {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.card__meta-date {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+/* ---- DARK MODE ---- */
+[data-theme="dark"] .card {
+  background: var(--card-bg-dark, #1e1e1e);
+  border-color: var(--border-dark, #333333);
+}
+
+[data-theme="dark"] .card__title {
+  color: var(--text-dark, #ffffff);
+}
+
+[data-theme="dark"] .card__desc {
+  color: var(--text-muted-dark, #aaaaaa);
+}
+
+[data-theme="dark"] .card:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .card--dark {
+  background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+}

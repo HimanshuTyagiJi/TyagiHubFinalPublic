@@ -1,0 +1,10 @@
+/* Notification Bell */
+.th-nav-notification-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 5px;
+  margin-left: 5px;
+  cursor: pointer;
+  color: var(--text-primary);
+}

@@ -1,0 +1,116 @@
+/* Header Wrapper */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.5rem 0;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+
+body.dark-mode .main-header {
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.nav-container {
+  max-width: 1620px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.logo-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  box-shadow: none;
+  object-fit: cover;
+}
+
+.logo-flex {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #06b6d4, #10b981, #f59e0b, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+/* Header Icons */
+.header-icon-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+}
+.header-icon-btn:hover {
+  color: var(--blue);
+}
+.header-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Unified Actions Container */
+.header-actions {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Header Responsive */
+@media (max-width: 900px) {
+  .nav-links-wrapper {
+    display: none;
+  }
+  
+  .th-nav-auth-container,
+  .header-actions .theme-toggle,
+  .header-actions .th-nav-notification-container {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+}
+
+/* SLEEK MOBILE TWEAKS */
+@media (max-width: 900px) {
+  .main-header {
+    padding: 0.8rem 0;
+  }
+  .logo-img {
+    transform: scale(1.3);
+  }
+  .logo-text {
+    font-size: 1.65rem;
+  }
+}

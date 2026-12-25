@@ -1,0 +1,53 @@
+/* Theme Toggle Animations */
+.theme-toggle {
+  position: relative;
+}
+#theme-toggle-desktop {
+  width: 32px;
+  height: 32px;
+  justify-content: center;
+}
+
+.theme-toggle .sun,
+.theme-toggle .moon {
+  position: absolute;
+  width: 20px !important;
+  height: 20px !important;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* Light mode (default) */
+.theme-toggle .moon {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  stroke: var(--text-primary);
+}
+
+.theme-toggle .sun {
+  opacity: 0;
+  transform: scale(0.5) rotate(180deg);
+  stroke: var(--text-primary);
+}
+
+/* Dark mode */
+body.dark-mode .theme-toggle .moon {
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+}
+
+body.dark-mode .theme-toggle .sun {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transform-origin: center;
+  stroke: var(--text-primary);
+  animation: spin-sun 8s linear infinite;
+}
+
+body.dark-mode .theme-toggle:hover .sun {
+  animation: spin-sun 1.5s linear infinite;
+}
+
+@keyframes spin-sun {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}

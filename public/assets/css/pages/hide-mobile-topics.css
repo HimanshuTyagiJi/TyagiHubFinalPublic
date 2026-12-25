@@ -1,0 +1,6 @@
+/* Hides the left sidebar toggle ('Topics' button) on specific pages for mobile devices */
+@media (max-width: 1024px) {
+  .mobile-menu-toggle {
+    display: none !important;
+  }
+}

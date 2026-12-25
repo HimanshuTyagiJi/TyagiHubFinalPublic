@@ -1,0 +1,28 @@
+/* ============================================================
+   GENERIC LAYOUT UTILITIES
+   ============================================================ */
+.content-section {
+  margin-bottom: var(--space-10);
+}
+.section-title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2);
+}
+.section-subtitle {
+  font-size: var(--fs-sm);
+  color: var(--muted-text-color);
+  margin-bottom: var(--space-6);
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 48rem) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

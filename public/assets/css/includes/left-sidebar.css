@@ -1,0 +1,125 @@
+/* Left Sidebar CSS */
+
+.layout-sidebar-left {
+  align-self: start; /* CRITICAL for position: sticky to work in Grid! */
+}
+
+.sidebar-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav-item {
+  margin-bottom: 0.25rem;
+}
+
+/* Extra space at the bottom of the list for mobile browser bars ONLY */
+@media (max-width: 1024px) {
+  .sidebar-nav-item:last-child {
+    margin-bottom: 5rem;
+  }
+}
+
+.sidebar-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-left 0.2s ease;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+/* Hover State: Pink Border and Background */
+.sidebar-nav-link:hover {
+  background-color: rgba(236, 72, 153, 0.15); /* Light Pink Background */
+  color: var(--text-primary);
+  border-left: 3px solid #ec4899; /* Pink Border */
+}
+
+/* Active State: Green Border and Background */
+.sidebar-nav-link.active {
+  background-color: rgba(16, 185, 129, 0.15); /* Light Green Background */
+  color: var(--text-primary);
+  font-weight: 600;
+  border-left: 3px solid #10b981; /* Green Border */
+}
+
+/* Dark Mode Contrast Adjustments */
+html[data-theme="dark"] .sidebar-nav-link:hover {
+  background-color: rgba(236, 72, 153, 0.25); /* Stronger Pink for Dark Mode */
+}
+
+html[data-theme="dark"] .sidebar-nav-link.active {
+  background-color: rgba(16, 185, 129, 0.25); /* Stronger Green for Dark Mode */
+}
+
+/* Mobile Toggle Button (fixed top-left, just below the header) */
+.mobile-menu-toggle {
+  display: none;
+  position: fixed;
+  left: 12px;
+  top: 68px;
+  bottom: auto;
+  z-index: 99;
+  width: auto;
+  min-height: 36px;
+  padding: 6px 14px;
+  background: var(--card-bg);
+  color: var(--text-heading);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Offcanvas Overlay Shield */
+.sidebar-overlay-shield {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  backdrop-filter: blur(2px);
+}
+.sidebar-overlay-shield.active {
+  display: block;
+}
+
+@media (max-width: 1024px) {
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  
+  /* Offcanvas Menu */
+  .layout-sidebar-left {
+    position: fixed;
+    top: 59px !important;
+    left: -100%;
+    width: 16rem; /* roughly 60% of small screens */
+    height: 95vh;
+    background: var(--body-bg);
+    z-index: 101;
+    padding: 1.5rem 1rem;
+    overflow-y: auto;
+    transition: left 0.3s ease-in-out;
+    border-radius: 0;
+    border-right: 1px solid var(--border-color);
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+
+  /* When JS toggles it open */
+  .layout-sidebar-left.mobile-open {
+    left: 0;
+  }
+}

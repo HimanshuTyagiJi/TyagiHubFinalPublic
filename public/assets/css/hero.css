@@ -1,0 +1,45 @@
+/* ============================================================
+   HERO COMPONENT
+   ============================================================ */
+.quiz-hero {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.quiz-hero__title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+.quiz-hero__sub {
+  font-size: var(--fs-md);
+  color: var(--text-secondary);
+  max-width: 55ch;
+  margin: 0 auto var(--space-6);
+  line-height: 1.6;
+}
+.quiz-hero-canvas-wrap {
+  width: 100%;
+  max-width: 1000px;
+  margin: var(--space-6) auto var(--space-8);
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
+}
+#gkQuizHeroCanvas {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1600 / 650;
+  max-height: 480px;
+  display: block;
+  border-radius: 25px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  background: var(--gk-hero-bg);
+  object-fit: contain;
+}

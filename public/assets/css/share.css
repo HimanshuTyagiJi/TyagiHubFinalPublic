@@ -1,0 +1,38 @@
+/* ============================================================
+   SHARE BUTTON COMPONENT
+   ============================================================ */
+.share-button-wrapper {
+  margin-left: auto;
+}
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--card-bg-alt, var(--body-bg));
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  color: var(--text-primary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--ease-fast);
+}
+.share-button:hover {
+  background: var(--accent-color);
+  color: var(--white, #fff);
+  border-color: var(--accent-color);
+}
+.share-button svg {
+  fill: currentColor;
+}
+@media (max-width: 48rem) {
+  .share-button-wrapper {
+    margin-left: 0;
+    width: 100%;
+  }
+  .share-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

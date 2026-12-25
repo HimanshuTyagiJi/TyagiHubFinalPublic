@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index,follow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Magazine - News Theme 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        accent: '#ff3366',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Add Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Merriweather', serif; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+    
+    <!-- Top Bar -->
+    <div class="border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-4 py-2 flex justify-between items-center text-xs text-gray-500 dark:text-gray-400 font-medium uppercase tracking-widest">
+            <div>Vol. XCII No. 124</div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-accent transition">Subscribe</a>
+                <a href="#" class="hover:text-accent transition">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="py-8 border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            
+            <button class="text-gray-900 dark:text-white">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+            </button>
+            
+            <a href="#" class="text-5xl md:text-6xl font-black font-serif tracking-tighter text-gray-900 dark:text-white">The Chronicle.</a>
+            
+            <div class="flex items-center gap-4">
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="container mx-auto px-4 mt-6 overflow-x-auto whitespace-nowrap hide-scroll">
+            <ul class="flex justify-center gap-8 font-semibold text-sm uppercase tracking-wide">
+                <li><a href="#" class="hover:text-accent transition">World</a></li>
+                <li><a href="#" class="hover:text-accent transition">Politics</a></li>
+                <li><a href="#" class="hover:text-accent transition">Business</a></li>
+                <li><a href="#" class="hover:text-accent transition">Opinion</a></li>
+                <li><a href="#" class="hover:text-accent transition">Tech</a></li>
+                <li><a href="#" class="hover:text-accent transition">Science</a></li>
+                <li><a href="#" class="hover:text-accent transition">Arts</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        
+        <!-- Top Story -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 border-b border-gray-200 dark:border-gray-800 pb-16">
+            <div class="lg:col-span-8 order-2 lg:order-1 flex flex-col justify-center pr-0 lg:pr-8">
+                <span class="text-accent font-bold text-xs uppercase tracking-widest mb-4">Exclusive Report</span>
+                <h1 class="text-4xl md:text-6xl font-black font-serif leading-tight mb-6 hover:text-accent transition cursor-pointer">The Future of Urban Architecture is Green and Vertical.</h1>
+                <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-8 font-serif leading-relaxed">As megacities face unprecedented population density and climate challenges, a new generation of architects is fundamentally rethinking how we build upwards, integrating ecosystems directly into skyscrapers.</p>
+                <div class="flex items-center gap-4">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="Author" class="w-12 h-12 rounded-full object-cover" title="TyagiHub Media">
+                    <div>
+                        <div class="font-bold text-sm">Sarah Jenkins</div>
+                        <div class="text-xs text-gray-500">Senior Architecture Critic &bull; 5 min read</div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-4 order-1 lg:order-2">
+                <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Building" class="w-full h-full object-cover min-h-[300px] lg:min-h-[500px]" title="TyagiHub Media">
+            </div>
+        </section>
+
+        <!-- Grid Layout -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            
+            <!-- Column 1 -->
+            <div class="space-y-12">
+                <article class="group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Tech" class="w-full aspect-video object-cover mb-4 filter grayscale group-hover:grayscale-0 transition duration-500" title="TyagiHub Media">
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 block">Technology</span>
+                    <h3 class="text-2xl font-bold font-serif mb-3 group-hover:text-accent transition">The End of Passwords is Finally Here</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">Biometrics and passkeys are replacing traditional login methods faster than anticipated.</p>
+                    <span class="text-xs text-gray-500 font-medium">By Alex Chen</span>
+                </article>
+
+                <article class="group cursor-pointer">
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 block">Opinion</span>
+                    <h3 class="text-2xl font-bold font-serif mb-3 group-hover:text-accent transition">Why We Need to Talk About Space Debris</h3>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">The crowded orbit is a disaster waiting to happen.</p>
+                    <span class="text-xs text-gray-500 font-medium">By Dr. Elena Rostova</span>
+                </article>
+            </div>
+
+            <!-- Column 2 (Center) -->
+            <div class="space-y-12 border-x-0 md:border-x border-gray-200 dark:border-gray-800 px-0 md:px-6">
+                <article class="group cursor-pointer">
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 block">Politics</span>
+                    <h3 class="text-3xl font-bold font-serif mb-4 group-hover:text-accent transition leading-tight">Senate Passes Landmark Bill on Data Privacy.</h3>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 font-serif">The comprehensive legislation marks a turning point in how consumer data is handled by tech monopolies.</p>
+                    <span class="text-xs text-gray-500 font-medium">By David Brooks</span>
+                </article>
+                
+                <hr class="border-gray-200 dark:border-gray-800 border-dashed">
+
+                <article class="group cursor-pointer">
+                    <h3 class="text-xl font-bold font-serif mb-3 group-hover:text-accent transition">Economy Shows Signs of Unexpected Recovery</h3>
+                    <span class="text-xs text-gray-500 font-medium">Reuters</span>
+                </article>
+                <article class="group cursor-pointer">
+                    <h3 class="text-xl font-bold font-serif mb-3 group-hover:text-accent transition">Local Election Results Shock Incumbents</h3>
+                    <span class="text-xs text-gray-500 font-medium">Staff Report</span>
+                </article>
+            </div>
+
+            <!-- Column 3 (Right) -->
+            <div class="space-y-12">
+                <!-- Newsletter block -->
+                <div class="bg-gray-50 dark:bg-gray-800 p-8 border border-gray-200 dark:border-gray-700 text-center">
+                    <svg class="w-8 h-8 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <h3 class="text-xl font-bold font-serif mb-2">The Morning Briefing</h3>
+                    <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">Start your day with what you need to know.</p>
+                    <input type="email" placeholder="Your Email Address" class="w-full text-center px-4 py-3 border-b-2 border-gray-300 dark:border-gray-600 bg-transparent focus:outline-none focus:border-gray-900 dark:focus:border-white mb-4 transition text-sm">
+                    <button class="w-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold py-3 uppercase tracking-wider text-xs hover:bg-accent hover:text-white transition">Sign Up</button>
+                </div>
+
+                <article class="group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Arts" class="w-full aspect-square object-cover mb-4 filter grayscale group-hover:grayscale-0 transition duration-500" title="TyagiHub Media">
+                    <span class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 block">Arts & Culture</span>
+                    <h3 class="text-xl font-bold font-serif mb-3 group-hover:text-accent transition">The Resurgence of Film Photography</h3>
+                    <span class="text-xs text-gray-500 font-medium">By Mia Wong</span>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-gray-200 dark:border-gray-800 py-16">
+        <div class="container mx-auto px-4 flex flex-col items-center text-center">
+            <h2 class="text-4xl font-black font-serif tracking-tighter mb-8">The Chronicle.</h2>
+            <div class="flex gap-6 mb-8 text-sm font-semibold uppercase tracking-widest text-gray-600 dark:text-gray-400">
+                <a href="#" class="hover:text-gray-900 dark:hover:text-white transition">About</a>
+                <a href="#" class="hover:text-gray-900 dark:hover:text-white transition">Contact</a>
+                <a href="#" class="hover:text-gray-900 dark:hover:text-white transition">Careers</a>
+                <a href="#" class="hover:text-gray-900 dark:hover:text-white transition">Subscribe</a>
+            </div>
+            <p class="text-xs text-gray-500 font-serif">&copy; 2024 The Chronicle Publishing Company. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Dark Mode Script -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

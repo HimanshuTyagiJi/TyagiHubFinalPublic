@@ -1,0 +1,1297 @@
+[
+  {
+    "category_en": "Motion & Kinematics",
+    "category_hi": "गति एवं गतिकी",
+    "category_icon": "🚀",
+    "items": [
+      {
+        "id": "mot-01",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Speed & Velocity",
+          "desc": "Speed is scalar distance per time; Velocity is vector displacement per time."
+        },
+        "hi": {
+          "title": "चाल एवं वेग",
+          "desc": "चाल अदिश राशि (दूरी/समय) है; वेग सदिश राशि (विस्थापन/समय) है।"
+        },
+        "formula_html": "v = \\frac{s}{t} \\quad \\text{or} \\quad \\vec{v} = \\frac{\\Delta \\vec{r}}{\\Delta t}"
+      },
+      {
+        "id": "mot-02",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Uniform Acceleration",
+          "desc": "Rate of change of velocity per unit time."
+        },
+        "hi": {
+          "title": "एकसमान त्वरण",
+          "desc": "समय के साथ वेग में परिवर्तन की दर को त्वरण कहते हैं।"
+        },
+        "formula_html": "a = \\frac{v - u}{t}"
+      },
+      {
+        "id": "mot-03",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "First Equation of Motion",
+          "desc": "Linear velocity-time relationship under uniform acceleration."
+        },
+        "hi": {
+          "title": "गति का प्रथम समीकरण",
+          "desc": "एकसमान त्वरण में वेग और समय के बीच का संबंध।"
+        },
+        "formula_html": "v = u + at"
+      },
+      {
+        "id": "mot-04",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Second Equation of Motion",
+          "desc": "Position-time relationship for uniform acceleration."
+        },
+        "hi": {
+          "title": "गति का द्वितीय समीकरण",
+          "desc": "एकसमान त्वरण में स्थिति और समय के बीच का संबंध।"
+        },
+        "formula_html": "s = ut + \\frac{1}{2}at^2"
+      },
+      {
+        "id": "mot-05",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Third Equation of Motion",
+          "desc": "Velocity-displacement relation independent of time."
+        },
+        "hi": {
+          "title": "गति का तृतीय समीकरण",
+          "desc": "समय से स्वतंत्र वेग और विस्थापन का संबंध।"
+        },
+        "formula_html": "v^2 = u^2 + 2as"
+      },
+      {
+        "id": "mot-06",
+        "classes": ["11"],
+        "en": {
+          "title": "Projectile Maximum Height",
+          "desc": "Peak altitude attained by an object projected at angle theta with horizontal."
+        },
+        "hi": {
+          "title": "प्रक्षेप्य की अधिकतम ऊंचाई",
+          "desc": "क्षैतिज से theta कोण पर प्रक्षेपित वस्तु द्वारा प्राप्त अधिकतम ऊर्ध्वाधर ऊंचाई।"
+        },
+        "formula_html": "H = \\frac{u^2 \\sin^2\\theta}{2g}"
+      },
+      {
+        "id": "mot-07",
+        "classes": ["11"],
+        "en": {
+          "title": "Horizontal Range of Projectile",
+          "desc": "Total horizontal distance covered by projectile before landing."
+        },
+        "hi": {
+          "title": "प्रक्षेप्य का क्षैतिज परास",
+          "desc": "प्रक्षेप्य द्वारा धरातल पर तय की गई कुल क्षैतिज दूरी (45 डिग्री पर अधिकतम)।"
+        },
+        "formula_html": "R = \\frac{u^2 \\sin 2\\theta}{g} \\quad (R_{\\text{max}} = \\frac{u^2}{g} \\text{ at } 45^\\circ)"
+      },
+      {
+        "id": "mot-08",
+        "classes": ["11"],
+        "en": {
+          "title": "Time of Flight",
+          "desc": "Total elapsed time from launch until impact on ground."
+        },
+        "hi": {
+          "title": "प्रक्षेप्य का उड्डयन काल",
+          "desc": "प्रक्षेप्य के उड़ान भरने से लेकर पुनः धरातल पर टकराने तक का कुल समय।"
+        },
+        "formula_html": "T = \\frac{2u \\sin\\theta}{g}"
+      }
+    ]
+  },
+  {
+    "category_en": "Laws of Motion & Force",
+    "category_hi": "बल एवं गति के नियम",
+    "category_icon": "⚙️",
+    "items": [
+      {
+        "id": "frc-01",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Linear Momentum",
+          "desc": "Product of mass and velocity of a moving body."
+        },
+        "hi": {
+          "title": "रेखीय संवेग",
+          "desc": "किसी गतिशील वस्तु के द्रव्यमान और वेग का गुणनफल (सदिश राशि)।"
+        },
+        "formula_html": "p = mv"
+      },
+      {
+        "id": "frc-02",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Newton Second Law of Motion",
+          "desc": "Force equals the time rate of change of linear momentum."
+        },
+        "hi": {
+          "title": "न्यूटन का गति विषयक द्वितीय नियम",
+          "desc": "संवेग परिवर्तन की समय दर आरोपित असंतुलित बाह्य बल के बराबर होती है।"
+        },
+        "formula_html": "F = \\frac{dp}{dt} = ma"
+      },
+      {
+        "id": "frc-03",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Impulse of Force",
+          "desc": "Product of average force and collision duration, equal to momentum change."
+        },
+        "hi": {
+          "title": "बल का आवेग",
+          "desc": "औसत बल और समयांतराल का गुणनफल, जो संवेग परिवर्तन के बराबर होता है।"
+        },
+        "formula_html": "J = F \\Delta t = \\Delta p = m(v - u)"
+      },
+      {
+        "id": "frc-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Static & Kinetic Friction",
+          "desc": "Resistive contact force opposing impending or relative surface motion."
+        },
+        "hi": {
+          "title": "घर्षण बल (स्थैतिक एवं गतिक)",
+          "desc": "संपर्क सतहों के बीच गति का विरोध करने वाला बल।"
+        },
+        "formula_html": "f_s \\le \\mu_s N, \\quad f_k = \\mu_k N"
+      },
+      {
+        "id": "frc-05",
+        "classes": ["11"],
+        "en": {
+          "title": "Centripetal Force",
+          "desc": "Net inward force needed to maintain uniform circular motion."
+        },
+        "hi": {
+          "title": "अभिकेंद्रीय बल",
+          "desc": "वृत्तीय पथ पर गति बनाए रखने के लिए केंद्र की ओर लगने वाला आवश्यक बल।"
+        },
+        "formula_html": "F_c = \\frac{mv^2}{r} = m\\omega^2 r"
+      },
+      {
+        "id": "frc-06",
+        "classes": ["11"],
+        "en": {
+          "title": "Safe Speed on Banked Curved Road",
+          "desc": "Maximum safe vehicle speed on banked road without skidding."
+        },
+        "hi": {
+          "title": "ढालू सड़क पर सुरक्षित चाल",
+          "desc": "मोड़ पर बिना फिसले सुरक्षित मुड़ने के लिए आवश्यक चाल।"
+        },
+        "formula_html": "v = \\sqrt{rg \\left(\\frac{\\mu + \\tan\\theta}{1 - \\mu \\tan\\theta}\\right)} \\approx \\sqrt{rg \\tan\\theta}"
+      }
+    ]
+  },
+  {
+    "category_en": "Work, Energy & Power",
+    "category_hi": "कार्य, ऊर्जा एवं शक्ति",
+    "category_icon": "⚡",
+    "items": [
+      {
+        "id": "wep-01",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Work Done by Constant Force",
+          "desc": "Dot product of force vector and displacement vector."
+        },
+        "hi": {
+          "title": "किया गया कार्य",
+          "desc": "बल और विस्थापन का अदिश गुणनफल (SI मात्रक: जूल J)।"
+        },
+        "formula_html": "W = \\vec{F} \\cdot \\vec{d} = F d \\cos\\theta"
+      },
+      {
+        "id": "wep-02",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Kinetic Energy",
+          "desc": "Energy possessed by an object by virtue of its motion."
+        },
+        "hi": {
+          "title": "गतिज ऊर्जा",
+          "desc": "किसी वस्तु में उसकी गति के कारण निहित कार्य करने की क्षमता।"
+        },
+        "formula_html": "K = \\frac{1}{2}mv^2 = \\frac{p^2}{2m}"
+      },
+      {
+        "id": "wep-03",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Gravitational Potential Energy",
+          "desc": "Energy stored due to vertical elevation h in gravitational field."
+        },
+        "hi": {
+          "title": "गुरुत्वीय स्थितिज ऊर्जा",
+          "desc": "पृथ्वी की सतह से h ऊंचाई पर गुरुत्वाकर्षण के विरुद्ध संचित ऊर्जा।"
+        },
+        "formula_html": "U = mgh"
+      },
+      {
+        "id": "wep-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Spring Potential Energy",
+          "desc": "Elastic potential energy stored in compressed or extended spring."
+        },
+        "hi": {
+          "title": "स्प्रिंग की स्थितिज ऊर्जा",
+          "desc": "k बल नियतांक वाले स्प्रिंग को x खींचने या दबाने में संचित प्रत्यास्थ ऊर्जा।"
+        },
+        "formula_html": "U_s = \\frac{1}{2}kx^2"
+      },
+      {
+        "id": "wep-05",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Work-Energy Theorem",
+          "desc": "Net work done by all acting forces equals change in kinetic energy."
+        },
+        "hi": {
+          "title": "कार्य-ऊर्जा प्रमेय",
+          "desc": "सभी बलों द्वारा किया गया कुल कार्य गतिज ऊर्जा में परिवर्तन के बराबर होता है।"
+        },
+        "formula_html": "W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv^2 - \\frac{1}{2}mu^2"
+      },
+      {
+        "id": "wep-06",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Power (Rate of Doing Work)",
+          "desc": "Work performed per unit time or instantaneous dot product F.v (SI: Watt)."
+        },
+        "hi": {
+          "title": "शक्ति (कार्य करने की दर)",
+          "desc": "एकांक समय में किया गया कार्य अथवा बल एवं वेग का गुणनफल (SI मात्रक: वाट W)।"
+        },
+        "formula_html": "P = \\frac{W}{t} = \\vec{F} \\cdot \\vec{v}"
+      }
+    ]
+  },
+  {
+    "category_en": "Gravitation & Planetary Motion",
+    "category_hi": "गुरुत्वाकर्षण एवं ग्रहीय गति",
+    "category_icon": "🪐",
+    "items": [
+      {
+        "id": "grv-01",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Universal Law of Gravitation",
+          "desc": "Attractive force between two point masses separated by distance r."
+        },
+        "hi": {
+          "title": "सार्वभौमिक गुरुत्वाकर्षण नियम",
+          "desc": "किन्हीं दो पिंडों के बीच आकर्षण बल द्रव्यमानों के गुणनफल के समानुपाती और दूरी के वर्ग के व्युत्क्रमानुपाती होता है।"
+        },
+        "formula_html": "F = G \\frac{m_1 m_2}{r^2} \\quad (G = 6.674 \\times 10^{-11} \\text{ N}\\cdot\\text{m}^2/\\text{kg}^2)"
+      },
+      {
+        "id": "grv-02",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Acceleration Due to Gravity",
+          "desc": "Gravitational acceleration at Earth surface and variation with height/depth."
+        },
+        "hi": {
+          "title": "गुरुत्वीय त्वरण (g)",
+          "desc": "पृथ्वी की सतह पर गुरुत्वाकर्षण बल के कारण उत्पन्न त्वरण (मान लगभग 9.8 m/s²)।"
+        },
+        "formula_html": "g = \\frac{GM}{R^2} \\approx 9.8 \\text{ m/s}^2, \\quad g_h \\approx g\\left(1 - \\frac{2h}{R}\\right)"
+      },
+      {
+        "id": "grv-03",
+        "classes": ["11"],
+        "en": {
+          "title": "Escape Velocity",
+          "desc": "Minimum initial speed required to completely escape Earth's gravitational field."
+        },
+        "hi": {
+          "title": "पलायन वेग",
+          "desc": "वह न्यूनतम वेग जिससे फेंके जाने पर वस्तु गुरुत्वीय क्षेत्र पार कर वापस कभी नहीं लौटती।"
+        },
+        "formula_html": "v_e = \\sqrt{\\frac{2GM}{R}} = \\sqrt{2gR} \\approx 11.2 \\text{ km/s}"
+      },
+      {
+        "id": "grv-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Orbital Velocity of Satellite",
+          "desc": "Speed required by an artificial satellite to orbit in circular path."
+        },
+        "hi": {
+          "title": "उपग्रह की कक्षीय चाल",
+          "desc": "पृथ्वी के चारों ओर कक्षा में चक्कर लगाने के लिए आवश्यक चाल।"
+        },
+        "formula_html": "v_o = \\sqrt{\\frac{GM}{R+h}} \\approx \\sqrt{gR} = \\frac{v_e}{\\sqrt{2}} \\approx 7.92 \\text{ km/s}"
+      },
+      {
+        "id": "grv-05",
+        "classes": ["11"],
+        "en": {
+          "title": "Kepler Third Law of Planetary Motion",
+          "desc": "Square of planetary orbital period proportional to cube of semi-major axis."
+        },
+        "hi": {
+          "title": "केप्लर का तृतीय नियम (आवर्तकाल नियम)",
+          "desc": "ग्रह के परिक्रमण काल का वर्ग उसकी सूर्य से औसत दूरी (दीर्घ अक्ष) के घन के समानुपाती होता है।"
+        },
+        "formula_html": "T^2 = \\left(\\frac{4\\pi^2}{GM}\\right) r^3 \\implies T^2 \\propto r^3"
+      }
+    ]
+  },
+  {
+    "category_en": "Fluids, Pressure & Matter Properties",
+    "category_hi": "तरल यांत्रिकी, दाब एवं पदार्थों के गुण",
+    "category_icon": "💧",
+    "items": [
+      {
+        "id": "flu-01",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Pressure & Hydrostatic Fluid Pressure",
+          "desc": "Thrust per unit area and pressure exerted by fluid column of depth h."
+        },
+        "hi": {
+          "title": "दाब एवं द्रवस्थैतिक दाब",
+          "desc": "एकांक क्षेत्रफल पर लगने वाला लंबवत बल और h गहराई पर द्रव का कुल दाब।"
+        },
+        "formula_html": "P = \\frac{F}{A}, \\quad P = P_0 + \\rho g h"
+      },
+      {
+        "id": "flu-02",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Archimedes Principle & Buoyant Force",
+          "desc": "Upward buoyant thrust equals weight of displaced fluid volume."
+        },
+        "hi": {
+          "title": "आर्किमिडीज का सिद्धांत एवं उत्प्लावन बल",
+          "desc": "द्रव में डूबे पिंड पर ऊपर की ओर लगने वाला उत्प्लावन बल विस्थापित द्रव के भार के बराबर होता है।"
+        },
+        "formula_html": "F_b = \\rho_{\\text{fluid}} V_{\\text{displaced}} g"
+      },
+      {
+        "id": "flu-03",
+        "classes": ["11"],
+        "en": {
+          "title": "Young Modulus of Elasticity",
+          "desc": "Ratio of longitudinal stress to longitudinal strain."
+        },
+        "hi": {
+          "title": "यंग का प्रत्यास्थता गुणांक",
+          "desc": "प्रत्यास्थता सीमा के भीतर अनुदैर्घ्य प्रतिबल और अनुदैर्घ्य विकृति का अनुपात।"
+        },
+        "formula_html": "Y = \\frac{\\text{Stress}}{\\text{Strain}} = \\frac{F / A}{\\Delta L / L} = \\frac{FL}{A \\Delta L}"
+      },
+      {
+        "id": "flu-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Equation of Continuity",
+          "desc": "Mass conservation in steady streamline flow of incompressible fluid."
+        },
+        "hi": {
+          "title": "सांतत्य समीकरण (Equation of Continuity)",
+          "desc": "असंपीड्य और अश्यान तरल के धारा-रेखी प्रवाह में प्रत्येक बिंदु पर अनुप्रस्थ क्षेत्रफल और वेग का गुणनफल नियत रहता है।"
+        },
+        "formula_html": "A_1 v_1 = A_2 v_2 = \\text{Constant}"
+      },
+      {
+        "id": "flu-05",
+        "classes": ["11"],
+        "en": {
+          "title": "Bernoulli Theorem",
+          "desc": "Conservation of energy along streamline flow of ideal non-viscous fluid."
+        },
+        "hi": {
+          "title": "बर्नौली का प्रमेय",
+          "desc": "आदर्श तरल के धारारेखी प्रवाह में कुल दाब ऊर्जा, गतिज ऊर्जा और स्थितिज ऊर्जा का योग नियत रहता है।"
+        },
+        "formula_html": "P + \\frac{1}{2}\\rho v^2 + \\rho g h = \\text{Constant}"
+      },
+      {
+        "id": "flu-06",
+        "classes": ["11"],
+        "en": {
+          "title": "Stokes Law & Terminal Velocity",
+          "desc": "Viscous retarding drag and terminal falling speed of spherical body."
+        },
+        "hi": {
+          "title": "स्टोक्स का नियम एवं सीमांत वेग",
+          "desc": "श्यान माध्यम में गिरती गोलीय गेंद पर लगने वाला श्यान घर्षण बल एवं उसका स्थिर अधिकतम सीमांत वेग।"
+        },
+        "formula_html": "F_v = 6\\pi \\eta r v, \\quad v_t = \\frac{2r^2(\\rho - \\sigma)g}{9\\eta}"
+      },
+      {
+        "id": "flu-07",
+        "classes": ["11"],
+        "en": {
+          "title": "Surface Tension & Excess Pressure",
+          "desc": "Surface free energy force and excess pressure inside liquid drop and soap bubble."
+        },
+        "hi": {
+          "title": "पृष्ठ तनाव एवं अतिरिक्त दाब",
+          "desc": "द्रव की मुक्त सतह पर खिंचाव बल और बूंद या साबुन के बुलबुले के अंदर अतिरिक्त आंतरिक दाब।"
+        },
+        "formula_html": "T = \\frac{F}{2L}, \\quad \\Delta P_{\\text{drop}} = \\frac{2T}{R}, \\quad \\Delta P_{\\text{bubble}} = \\frac{4T}{R}"
+      }
+    ]
+  },
+  {
+    "category_en": "Thermodynamics & Heat Transfer",
+    "category_hi": "ऊष्मागतिकी एवं ऊष्मा संचरण",
+    "category_icon": "🔥",
+    "items": [
+      {
+        "id": "thm-01",
+        "classes": ["11"],
+        "en": {
+          "title": "First Law of Thermodynamics",
+          "desc": "Heat supplied to system equals change in internal energy plus work done."
+        },
+        "hi": {
+          "title": "ऊष्मागतिकी का प्रथम नियम",
+          "desc": "निकाय को दी गई ऊष्मा उसकी आंतरिक ऊर्जा वृद्धि और बाह्य कार्य के योग के बराबर होती है।"
+        },
+        "formula_html": "dQ = dU + dW = dU + P dV"
+      },
+      {
+        "id": "thm-02",
+        "classes": ["11"],
+        "en": {
+          "title": "Mayer Relation for Specific Heat",
+          "desc": "Difference between molar heat capacity at constant pressure and constant volume."
+        },
+        "hi": {
+          "title": "मेयर का सूत्र (Mayer Relation)",
+          "desc": "नियत दाब एवं नियत आयतन पर मोलर विशिष्ट ऊष्माओं का अंतर सार्वत्रिक गैस नियतांक R के बराबर होता है।"
+        },
+        "formula_html": "C_p - C_v = R, \\quad \\gamma = \\frac{C_p}{C_v}"
+      },
+      {
+        "id": "thm-03",
+        "classes": ["11"],
+        "en": {
+          "title": "Adiabatic Process Equation",
+          "desc": "Pressure-volume relationship for reversible adiabatic expansion or compression."
+        },
+        "hi": {
+          "title": "रुद्धोष्म प्रक्रम का समीकरण",
+          "desc": "ऐसा प्रक्रम जिसमें निकाय और परिवेश के बीच ऊष्मा का कोई आदान-प्रदान नहीं होता।"
+        },
+        "formula_html": "P V^\\gamma = \\text{Constant}, \\quad T V^{\\gamma - 1} = \\text{Constant}"
+      },
+      {
+        "id": "thm-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Carnot Heat Engine Efficiency",
+          "desc": "Maximum theoretical efficiency between source T1 and sink T2."
+        },
+        "hi": {
+          "title": "कार्नो ऊष्मा इंजन की दक्षता",
+          "desc": "दो तापमानों T1 और T2 के बीच कार्य करने वाले आदर्श कार्नो इंजन की अधिकतम सैद्धांतिक दक्षता।"
+        },
+        "formula_html": "\\eta = 1 - \\frac{Q_2}{Q_1} = 1 - \\frac{T_2}{T_1}"
+      },
+      {
+        "id": "thm-05",
+        "classes": ["11"],
+        "en": {
+          "title": "Ideal Gas Equation & Molecular Kinetic Energy",
+          "desc": "State equation and translational kinetic energy of ideal gas molecules."
+        },
+        "hi": {
+          "title": "आदर्श गैस समीकरण एवं गतिज ऊर्जा",
+          "desc": "आदर्श गैस का अवस्था समीकरण और प्रति अणु औसत गतिज ऊर्जा।"
+        },
+        "formula_html": "PV = nRT = N k_B T, \\quad E_k = \\frac{3}{2} k_B T"
+      },
+      {
+        "id": "thm-06",
+        "classes": ["11"],
+        "en": {
+          "title": "Stefan-Boltzmann & Wien Law",
+          "desc": "Total thermal emissive power and peak emission wavelength inverse to temperature."
+        },
+        "hi": {
+          "title": "स्टीफन-बोल्ट्ज़मान एवं वीन का विस्थापन नियम",
+          "desc": "कृष्णिका विकिरण द्वारा उत्सर्जित कुल ऊर्जा और अधिकतम उत्सर्जन तरंगदैर्घ्य।"
+        },
+        "formula_html": "E = \\sigma T^4, \\quad \\lambda_{\\text{max}} T = b \\approx 2.898 \\times 10^{-3} \\text{ m}\\cdot\\text{K}"
+      }
+    ]
+  },
+  {
+    "category_en": "Oscillations, Waves & Sound",
+    "category_hi": "दोलन, तरंगें एवं ध्वनि",
+    "category_icon": "🔊",
+    "items": [
+      {
+        "id": "snd-01",
+        "classes": ["9", "11"],
+        "en": {
+          "title": "Wave Speed Equation",
+          "desc": "Universal wave velocity related to frequency and wavelength."
+        },
+        "hi": {
+          "title": "तरंग चाल सूत्र",
+          "desc": "तरंग की चाल उसकी आवृत्ति और तरंगदैर्घ्य के गुणनफल के बराबर होती है।"
+        },
+        "formula_html": "v = f \\lambda = \\frac{\\lambda}{T}"
+      },
+      {
+        "id": "snd-02",
+        "classes": ["9"],
+        "en": {
+          "title": "Echo Distance Formula",
+          "desc": "Distance to reflecting obstacle for human ear persistence of hearing (0.1s)."
+        },
+        "hi": {
+          "title": "प्रतिध्वनि (Echo) दूरी सूत्र",
+          "desc": "ध्वनि की स्पष्ट प्रतिध्वनि सुनने के लिए परावर्तक सतह की न्यूनतम दूरी (लगभग 17.2 मी)।"
+        },
+        "formula_html": "d = \\frac{v \\times t}{2}"
+      },
+      {
+        "id": "snd-03",
+        "classes": ["11"],
+        "en": {
+          "title": "Simple Harmonic Motion (SHM) Restoring Force",
+          "desc": "Restoring acceleration directly proportional to negative displacement."
+        },
+        "hi": {
+          "title": "सरल आवर्त गति (SHM) त्वरण",
+          "desc": "प्रत्यानयन त्वरण सदैव माध्य स्थिति से विस्थापन के अनुक्रमानुपाती और विपरीत दिशा में होता है।"
+        },
+        "formula_html": "a = -\\omega^2 x, \\quad x(t) = A \\sin(\\omega t + \\phi)"
+      },
+      {
+        "id": "snd-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Period of Simple Pendulum",
+          "desc": "Oscillation period for small angle oscillations."
+        },
+        "hi": {
+          "title": "सरल लोलक का आवर्तकाल",
+          "desc": "अल्प कोणीय आयाम के लिए l प्रभावी लंबाई वाले सरल लोलक का दोलन काल।"
+        },
+        "formula_html": "T = 2\\pi \\sqrt{\\frac{L}{g}}"
+      },
+      {
+        "id": "snd-05",
+        "classes": ["11"],
+        "en": {
+          "title": "Spring-Mass Oscillator Period",
+          "desc": "Oscillation period of mass m connected to spring of stiffness k."
+        },
+        "hi": {
+          "title": "स्प्रिंग-पिंड दोलित्र का आवर्तकाल",
+          "desc": "k बल नियतांक वाले स्प्रिंग से जुड़े m द्रव्यमान का दोलन काल।"
+        },
+        "formula_html": "T = 2\\pi \\sqrt{\\frac{m}{k}}"
+      },
+      {
+        "id": "snd-06",
+        "classes": ["11"],
+        "en": {
+          "title": "Doppler Effect in Sound",
+          "desc": "Observed frequency shift due to relative motion of sound source and observer."
+        },
+        "hi": {
+          "title": "ध्वनि में डॉप्लर प्रभाव",
+          "desc": "ध्वनि स्रोत और श्रोता के बीच आपेक्षिक गति के कारण सुनाई देने वाली आभासी आवृत्ति।"
+        },
+        "formula_html": "f' = f \\left( \\frac{v \\pm v_o}{v \\mp v_s} \\right)"
+      }
+    ]
+  },
+  {
+    "category_en": "Rotational Motion & Inertia",
+    "category_hi": "घूर्णन गति एवं जड़त्व आघूर्ण",
+    "category_icon": "🔄",
+    "items": [
+      {
+        "id": "rot-01",
+        "classes": ["11"],
+        "en": {
+          "title": "Torque & Angular Acceleration",
+          "desc": "Rotational analog of force generating angular acceleration alpha."
+        },
+        "hi": {
+          "title": "बल आघूर्ण (Torque)",
+          "desc": "घूर्णन अक्ष के परितः पिंड को घुमाने की क्षमता, जो बल और लंबवत दूरी का सदिश गुणनफल है।"
+        },
+        "formula_html": "\\vec{\\tau} = \\vec{r} \\times \\vec{F} = I \\alpha"
+      },
+      {
+        "id": "rot-02",
+        "classes": ["11"],
+        "en": {
+          "title": "Angular Momentum & Conservation",
+          "desc": "Rotational momentum preserved when net external torque vanishes."
+        },
+        "hi": {
+          "title": "कोणीय संवेग एवं संरक्षण नियम",
+          "desc": "जड़त्व आघूर्ण और कोणीय वेग का गुणनफल; बाह्य बल आघूर्ण शून्य होने पर संरक्षित रहता है।"
+        },
+        "formula_html": "L = I \\omega = r p \\sin\\theta, \\quad \\frac{dL}{dt} = \\tau_{\\text{ext}}"
+      },
+      {
+        "id": "rot-03",
+        "classes": ["11"],
+        "en": {
+          "title": "Rotational Kinetic Energy",
+          "desc": "Kinetic energy of a rigid body rotating about an axis."
+        },
+        "hi": {
+          "title": "घूर्णन गतिज ऊर्जा",
+          "desc": "घूर्णन कर रहे दृढ़ पिंड की कुल घूर्णन गतिज ऊर्जा।"
+        },
+        "formula_html": "K_{\\text{rot}} = \\frac{1}{2} I \\omega^2 = \\frac{L^2}{2I}"
+      },
+      {
+        "id": "rot-04",
+        "classes": ["11"],
+        "en": {
+          "title": "Moment of Inertia Standard Geometries",
+          "desc": "Rotational inertia for circular ring, uniform circular disc, and solid sphere."
+        },
+        "hi": {
+          "title": "प्रमुख ज्यामितीय पिंडों का जड़त्व आघूर्ण",
+          "desc": "रिंग, ठोस डिस्क और ठोस गोले के केंद्रीय अक्ष के परितः जड़त्व आघूर्ण।"
+        },
+        "formula_html": "I_{\\text{ring}} = MR^2, \\quad I_{\\text{disc}} = \\frac{1}{2}MR^2, \\quad I_{\\text{sphere}} = \\frac{2}{5}MR^2"
+      }
+    ]
+  },
+  {
+    "category_en": "Ray Optics & Optical Instruments",
+    "category_hi": "किरण प्रकाशिकी एवं प्रकाशिक यंत्र",
+    "category_icon": "🔍",
+    "items": [
+      {
+        "id": "opt-01",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Spherical Mirror Formula & Magnification",
+          "desc": "Relation between focal length f, image distance v, and object distance u."
+        },
+        "hi": {
+          "title": "गोलीय दर्पण सूत्र एवं आवर्धन",
+          "desc": "दर्पण से वस्तु की दूरी (u), प्रतिबिंब की दूरी (v) और फोकस दूरी (f) के बीच संबंध।"
+        },
+        "formula_html": "\\frac{1}{f} = \\frac{1}{v} + \\frac{1}{u}, \\quad m = -\\frac{v}{u} = \\frac{h_i}{h_o}"
+      },
+      {
+        "id": "opt-02",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Thin Lens Formula & Linear Magnification",
+          "desc": "Relation between object distance, image distance, and focal length for thin lenses."
+        },
+        "hi": {
+          "title": "पतले लेंस का सूत्र एवं रेखीय आवर्धन",
+          "desc": "लेंस से फोकस दूरी, प्रतिबिंब की दूरी और वस्तु की दूरी के बीच संबंध।"
+        },
+        "formula_html": "\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}, \\quad m = \\frac{v}{u} = \\frac{h_i}{h_o}"
+      },
+      {
+        "id": "opt-03",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Snell Law of Refraction",
+          "desc": "Ratio of sines of incidence and refraction angles equals relative refractive index."
+        },
+        "hi": {
+          "title": "स्नेल का अपवर्तन नियम",
+          "desc": "आपतन कोण की ज्या और अपवर्तन कोण की ज्या का अनुपात एक नियतांक (अपवर्तनांक) होता है।"
+        },
+        "formula_html": "n_1 \\sin i = n_2 \\sin r \\implies \\frac{\\sin i}{\\sin r} = \\frac{n_2}{n_1} = \\frac{v_1}{v_2}"
+      },
+      {
+        "id": "opt-04",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Power of Lens & Lens Combination",
+          "desc": "Reciprocal of focal length in meters (unit: Dioptre D) and combined power."
+        },
+        "hi": {
+          "title": "लेंस की क्षमता एवं लेंसों का संयोजन",
+          "desc": "मीटर में मापी गई फोकस दूरी का व्युत्क्रम (मात्रक: डायोप्टर D)।"
+        },
+        "formula_html": "P = \\frac{1}{f(\\text{in m})}, \\quad P_{\\text{net}} = P_1 + P_2 + \\dots"
+      },
+      {
+        "id": "opt-05",
+        "classes": ["12"],
+        "en": {
+          "title": "Lens Maker Formula",
+          "desc": "Focal length from glass refractive index and surface radii of curvature R1, R2."
+        },
+        "hi": {
+          "title": "लेंस मेकर सूत्र",
+          "desc": "कांच के अपवर्तनांक एवं वक्रता त्रिज्याओं के आधार पर लेंस की फोकस दूरी निर्माण सूत्र।"
+        },
+        "formula_html": "\\frac{1}{f} = (\\mu - 1) \\left( \\frac{1}{R_1} - \\frac{1}{R_2} \\right)"
+      },
+      {
+        "id": "opt-06",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Prism Formula & Minimum Deviation",
+          "desc": "Refractive index of triangular prism from angle of prism A and minimum deviation Dm."
+        },
+        "hi": {
+          "title": "प्रिज्म सूत्र एवं न्यूनतम विचलन कोण",
+          "desc": "प्रिज्म कोण (A) और न्यूनतम विचलन कोण (Dm) द्वारा अपवर्तनांक की सटीक गणना।"
+        },
+        "formula_html": "\\mu = \\frac{\\sin\\left(\\frac{A + D_m}{2}\\right)}{\\sin\\left(\\frac{A}{2}\\right)}"
+      }
+    ]
+  },
+  {
+    "category_en": "Wave Optics & Polarization",
+    "category_hi": "तरंग प्रकाशिकी एवं ध्रुवण",
+    "category_icon": "🌈",
+    "items": [
+      {
+        "id": "wvo-01",
+        "classes": ["12"],
+        "en": {
+          "title": "Young Double Slit Experiment Fringe Width",
+          "desc": "Linear fringe width beta between consecutive bright or dark fringes."
+        },
+        "hi": {
+          "title": "यंग के द्वि-स्लिट प्रयोग में फ्रिंज चौड़ाई",
+          "desc": "दो क्रमागत दीप्त अथवा अदीप्त फ्रिंजों के बीच की दूरी।"
+        },
+        "formula_html": "\\beta = \\frac{\\lambda D}{d}"
+      },
+      {
+        "id": "wvo-02",
+        "classes": ["12"],
+        "en": {
+          "title": "Interference Maxima & Minima Conditions",
+          "desc": "Optical path difference conditions for constructive and destructive interference."
+        },
+        "hi": {
+          "title": "व्यतिकरण उच्छिष्ट एवं निम्निष्ठ की शर्तें",
+          "desc": "संपोषी (अधिकतम तीव्रता) और विनाशी (न्यूनतम तीव्रता) व्यतिकरण के लिए पथांतर की शर्तें।"
+        },
+        "formula_html": "\\Delta x = n \\lambda \\text{ (Maxima)}, \\quad \\Delta x = (2n - 1)\\frac{\\lambda}{2} \\text{ (Minima)}"
+      },
+      {
+        "id": "wvo-03",
+        "classes": ["12"],
+        "en": {
+          "title": "Brewster Law of Polarization",
+          "desc": "Polarizing angle where reflected beam is completely linearly polarized."
+        },
+        "hi": {
+          "title": "ब्रूस्टर का नियम (ध्रुवण कोण)",
+          "desc": "ध्रुवण कोण की स्पर्शज्या (tan) पारदर्शी माध्यम के अपवर्तनांक के बराबर होती है।"
+        },
+        "formula_html": "\\mu = \\tan i_p, \\quad r_p + i_p = 90^\\circ"
+      },
+      {
+        "id": "wvo-04",
+        "classes": ["12"],
+        "en": {
+          "title": "Malus Law of Transmitted Intensity",
+          "desc": "Intensity of plane-polarized light through analyzer rotated by angle theta."
+        },
+        "hi": {
+          "title": "मैलस का नियम",
+          "desc": "विश्लेषक से निर्गत समतल ध्रुवित प्रकाश की तीव्रता का कोण theta पर निर्भरता सूत्र।"
+        },
+        "formula_html": "I = I_0 \\cos^2\\theta"
+      }
+    ]
+  },
+  {
+    "category_en": "Electrostatics & Electric Potential",
+    "category_hi": "स्थिरवैद्युतिकी एवं विद्युत विभव",
+    "category_icon": "⚡",
+    "items": [
+      {
+        "id": "est-01",
+        "classes": ["12"],
+        "en": {
+          "title": "Coulomb Law of Electrostatic Force",
+          "desc": "Inverse square electrostatic force between two stationary point charges."
+        },
+        "hi": {
+          "title": "कूलॉम का स्थिरवैद्युत बल नियम",
+          "desc": "दो स्थिर बिंदु आवेशों के बीच लगने वाला पारस्परिक आकर्षण या प्रतिकर्षण बल।"
+        },
+        "formula_html": "F = \\frac{1}{4\\pi \\varepsilon_0} \\frac{|q_1 q_2|}{r^2} \\quad \\left(\\frac{1}{4\\pi\\varepsilon_0} = 9 \\times 10^9 \\text{ N}\\cdot\\text{m}^2/\\text{C}^2\\right)"
+      },
+      {
+        "id": "est-02",
+        "classes": ["12"],
+        "en": {
+          "title": "Electric Field Intensity",
+          "desc": "Electrostatic force experienced per unit positive test charge placed in field."
+        },
+        "hi": {
+          "title": "विद्युत क्षेत्र की तीव्रता",
+          "desc": "विद्युत क्षेत्र में किसी बिंदु पर रखे एकांक धन परीक्षण आवेश पर लगने वाला बल।"
+        },
+        "formula_html": "\\vec{E} = \\frac{\\vec{F}}{q_0} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r^2}\\hat{r}"
+      },
+      {
+        "id": "est-03",
+        "classes": ["12"],
+        "en": {
+          "title": "Electric Potential & Potential Energy",
+          "desc": "Work done in bringing unit positive charge from infinity and system potential energy."
+        },
+        "hi": {
+          "title": "विद्युत विभव एवं स्थितिज ऊर्जा",
+          "desc": "अनंत से एकांक धन आवेश को बिंदु तक लाने में किया गया कार्य एवं दो आवेशों की ऊर्जा।"
+        },
+        "formula_html": "V = \\frac{W}{q_0} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q}{r}, \\quad U = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r}"
+      },
+      {
+        "id": "est-04",
+        "classes": ["12"],
+        "en": {
+          "title": "Gauss Law of Electrostatics",
+          "desc": "Total electric flux through any closed Gaussian surface equals enclosed charge over epsilon_0."
+        },
+        "hi": {
+          "title": "गाउस का प्रमेय (विद्युत फ्लक्स)",
+          "desc": "किसी बंद काल्पनिक पृष्ठ से गुजरने वाला कुल विद्युत फ्लक्स परिबद्ध कुल आवेश का 1/ε₀ गुना होता है।"
+        },
+        "formula_html": "\\Phi_E = \\oint \\vec{E} \\cdot d\\vec{A} = \\frac{q_{\\text{enclosed}}}{\\varepsilon_0}"
+      },
+      {
+        "id": "est-05",
+        "classes": ["12"],
+        "en": {
+          "title": "Electric Dipole Moment & Uniform Field Torque",
+          "desc": "Dipole moment p = 2qa and torque acting on dipole in uniform field E."
+        },
+        "hi": {
+          "title": "विद्युत द्विध्रुव आघूर्ण एवं बल आघूर्ण",
+          "desc": "दो समान परिमाण तथा विपरीत प्रकृति के आवेशों के बीच की दूरी का गुणनफल।"
+        },
+        "formula_html": "\\vec{p} = q(2\\vec{a}), \\quad \\vec{\\tau} = \\vec{p} \\times \\vec{E} = p E \\sin\\theta"
+      }
+    ]
+  },
+  {
+    "category_en": "Capacitance & Dielectrics",
+    "category_hi": "धारिता एवं परावैद्युत",
+    "category_icon": "🔋",
+    "items": [
+      {
+        "id": "cap-01",
+        "classes": ["12"],
+        "en": {
+          "title": "Capacitance Definition",
+          "desc": "Electric charge stored per unit voltage difference (SI unit: Farad F)."
+        },
+        "hi": {
+          "title": "विद्युत धारिता की परिभाषा",
+          "desc": "चालक को दिए गए आवेश (Q) और उसके विभव में वृद्धि (V) का अनुपात।"
+        },
+        "formula_html": "C = \\frac{Q}{V}"
+      },
+      {
+        "id": "cap-02",
+        "classes": ["12"],
+        "en": {
+          "title": "Parallel Plate Capacitor",
+          "desc": "Capacitance of plate area A and separation d with air and with dielectric slab K."
+        },
+        "hi": {
+          "title": "समांतर पट्टिका संधारित्र",
+          "desc": "A क्षेत्रफल और d दूरी वाली पट्टिकाओं के बीच वायु एवं K परावैद्युतांक माध्यम में धारिता।"
+        },
+        "formula_html": "C_0 = \\frac{\\varepsilon_0 A}{d}, \\quad C = K C_0 = \\frac{K \\varepsilon_0 A}{d}"
+      },
+      {
+        "id": "cap-03",
+        "classes": ["12"],
+        "en": {
+          "title": "Energy Stored in Charged Capacitor",
+          "desc": "Electrostatic potential energy stored in electric field between plates."
+        },
+        "hi": {
+          "title": "संधारित्र में संचित ऊर्जा",
+          "desc": "संधारित्र को आवेशित करने में विद्युत क्षेत्र में संचित स्थितिज ऊर्जा।"
+        },
+        "formula_html": "U = \\frac{1}{2} C V^2 = \\frac{Q^2}{2C} = \\frac{1}{2} Q V"
+      },
+      {
+        "id": "cap-04",
+        "classes": ["12"],
+        "en": {
+          "title": "Capacitors in Series & Parallel",
+          "desc": "Equivalent capacitance formulas for series and parallel networks."
+        },
+        "hi": {
+          "title": "संधारित्रों का संयोजन (श्रेणी एवं समांतर)",
+          "desc": "श्रेणीक्रम में व्युत्क्रम योग तथा समांतर क्रम में सीधा बीजगणितीय योग।"
+        },
+        "formula_html": "\\frac{1}{C_s} = \\frac{1}{C_1} + \\frac{1}{C_2} + \\dots, \\quad C_p = C_1 + C_2 + \\dots"
+      }
+    ]
+  },
+  {
+    "category_en": "Current Electricity & Circuits",
+    "category_hi": "विद्युत धारा एवं परिपथ",
+    "category_icon": "💡",
+    "items": [
+      {
+        "id": "elec-01",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Ohm Law",
+          "desc": "Current is directly proportional to voltage across conductor at constant temperature."
+        },
+        "hi": {
+          "title": "ओम का नियम",
+          "desc": "भौतिक अवस्थाएं नियत रहने पर चालक के सिरों का विभवांतर उसमें प्रवाहित धारा के समानुपाती होता है।"
+        },
+        "formula_html": "V = I R"
+      },
+      {
+        "id": "elec-02",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Electrical Resistance & Resistivity",
+          "desc": "Resistance depends on conductor length, cross-sectional area, and specific resistivity rho."
+        },
+        "hi": {
+          "title": "प्रतिरोध एवं विशिष्ट प्रतिरोध (Resistivity)",
+          "desc": "चालक का प्रतिरोध उसकी लंबाई के समानुपाती और अनुप्रस्थ काट क्षेत्रफल के व्युत्क्रमानुपाती होता है।"
+        },
+        "formula_html": "R = \\rho \\frac{l}{A}, \\quad \\sigma = \\frac{1}{\\rho} \\text{ (Conductivity)}"
+      },
+      {
+        "id": "elec-03",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Resistors in Series & Parallel",
+          "desc": "Equivalent resistance for series and parallel network topologies."
+        },
+        "hi": {
+          "title": "प्रतिरोधों का संयोजन",
+          "desc": "श्रेणीक्रम में R = R1 + R2 तथा समांतर क्रम में 1/R = 1/R1 + 1/R2।"
+        },
+        "formula_html": "R_s = R_1 + R_2 + \\dots, \\quad \\frac{1}{R_p} = \\frac{1}{R_1} + \\frac{1}{R_2} + \\dots"
+      },
+      {
+        "id": "elec-04",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Electric Power & Joule Heating Law",
+          "desc": "Thermal energy produced by electric current dissipation and rate of electrical energy use."
+        },
+        "hi": {
+          "title": "जूल का तापीय नियम एवं विद्युत शक्ति",
+          "desc": "प्रतिरोधक में विद्युत धारा प्रवाहित होने पर उत्पन्न ऊष्मा एवं ऊर्जा व्यय की दर।"
+        },
+        "formula_html": "H = I^2 R t = V I t = \\frac{V^2}{R} t, \\quad P = V I = I^2 R = \\frac{V^2}{R}"
+      },
+      {
+        "id": "elec-05",
+        "classes": ["12"],
+        "en": {
+          "title": "Drift Velocity & Current Density",
+          "desc": "Microscopic carrier drift speed and current density in metallic conductor."
+        },
+        "hi": {
+          "title": "अनुगमन वेग (Drift Velocity) एवं धारा घनत्व",
+          "desc": "मुक्त इलेक्ट्रॉनों का औसत अनुगमन वेग और विद्युत धारा में सूक्ष्म संबंध।"
+        },
+        "formula_html": "I = n e A v_d, \\quad v_d = \\frac{e E \\tau}{m}, \\quad J = \\frac{I}{A} = n e v_d"
+      },
+      {
+        "id": "elec-06",
+        "classes": ["12"],
+        "en": {
+          "title": "Kirchhoff Laws (KCL & KVL)",
+          "desc": "Junction law (charge conservation) and closed loop law (energy conservation)."
+        },
+        "hi": {
+          "title": "किरचॉफ के नियम (संधि नियम एवं लूप नियम)",
+          "desc": "संधि पर मिलने वाली सभी धाराओं का बीजगणितीय योग शून्य होता है तथा लूप में कुल विभव पतन शून्य होता है।"
+        },
+        "formula_html": "\\sum I_{\\text{junction}} = 0, \\quad \\sum \\Delta V_{\\text{loop}} = 0"
+      },
+      {
+        "id": "elec-07",
+        "classes": ["12"],
+        "en": {
+          "title": "Wheatstone Bridge Balance Condition",
+          "desc": "Condition for zero galvanometer current in four-resistor bridge network."
+        },
+        "hi": {
+          "title": "व्हीटस्टोन सेतु की संतुलन शर्त",
+          "desc": "चार प्रतिरोधों के चतुर्भुज सेतु में धारामापी का विक्षेप शून्य होने की आवश्यक शर्त।"
+        },
+        "formula_html": "\\frac{P}{Q} = \\frac{R}{S}"
+      }
+    ]
+  },
+  {
+    "category_en": "Magnetism & Magnetic Effects of Current",
+    "category_hi": "चुंबकत्व एवं धारा का चुंबकीय प्रभाव",
+    "category_icon": "🧲",
+    "items": [
+      {
+        "id": "mag-01",
+        "classes": ["10", "12"],
+        "en": {
+          "title": "Magnetic Lorentz Force",
+          "desc": "Magnetic deflecting force on charge q moving with velocity v in field B."
+        },
+        "hi": {
+          "title": "लोरेंट्ज चुंबकीय बल",
+          "desc": "चुंबकीय क्षेत्र में v वेग से गतिमान q आवेश पर लगने वाला चुंबकीय बल।"
+        },
+        "formula_html": "\\vec{F} = q(\\vec{v} \\times \\vec{B}) = q v B \\sin\\theta"
+      },
+      {
+        "id": "mag-02",
+        "classes": ["12"],
+        "en": {
+          "title": "Biot-Savart Law",
+          "desc": "Magnetic field element dB produced by infinitesimal current element Idl."
+        },
+        "hi": {
+          "title": "बायो-सावर्ट का नियम",
+          "desc": "धारावाही चालक के छोटे अल्पांश द्वारा उत्पन्न चुंबकीय क्षेत्र की तीव्रता का सूत्र।"
+        },
+        "formula_html": "d\\vec{B} = \\frac{\\mu_0}{4\\pi} \\frac{I (d\\vec{l} \\times \\hat{r})}{r^2} \\quad \\left(\\frac{\\mu_0}{4\\pi} = 10^{-7} \\text{ T}\\cdot\\text{m}/\\text{A}\\right)"
+      },
+      {
+        "id": "mag-03",
+        "classes": ["12"],
+        "en": {
+          "title": "Magnetic Field inside Long Solenoid",
+          "desc": "Uniform axial magnetic field inside closely wound long solenoid."
+        },
+        "hi": {
+          "title": "लंबी परिनालिका के भीतर चुंबकीय क्षेत्र",
+          "desc": "प्रति एकांक लंबाई n फेरों वाली धारावाही परिनालिका के अक्ष पर एकसमान चुंबकीय क्षेत्र।"
+        },
+        "formula_html": "B = \\mu_0 n I = \\mu_0 \\frac{N}{L} I"
+      },
+      {
+        "id": "mag-04",
+        "classes": ["12"],
+        "en": {
+          "title": "Force between Parallel Currents",
+          "desc": "Magnetic force per unit length between two parallel long current wires."
+        },
+        "hi": {
+          "title": "समानांतर धारावाही चालकों के बीच बल",
+          "desc": "दो समानांतर चालकों के बीच प्रति एकांक लंबाई पर लगने वाला चुंबकीय आकर्षण या प्रतिकर्षण बल।"
+        },
+        "formula_html": "\\frac{F}{L} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}"
+      },
+      {
+        "id": "mag-05",
+        "classes": ["12"],
+        "en": {
+          "title": "Torque on Current Loop in Magnetic Field",
+          "desc": "Deflecting torque experienced by magnetic dipole moment M in uniform field B."
+        },
+        "hi": {
+          "title": "चुंबकीय क्षेत्र में धारा लूप पर बल आघूर्ण",
+          "desc": "M द्विध्रुव आघूर्ण वाले धारा लूप पर चुंबकीय क्षेत्र द्वारा आरोपित बल आघूर्ण।"
+        },
+        "formula_html": "\\vec{\\tau} = \\vec{M} \\times \\vec{B} = N I A B \\sin\\theta"
+      }
+    ]
+  },
+  {
+    "category_en": "Electromagnetic Induction & AC Circuits",
+    "category_hi": "विद्युत-चुंबकीय प्रेरण एवं प्रत्यावर्ती धारा",
+    "category_icon": "🔌",
+    "items": [
+      {
+        "id": "emi-01",
+        "classes": ["12"],
+        "en": {
+          "title": "Faraday Law of Induction & Lenz Law",
+          "desc": "Induced EMF equals negative time rate of change of magnetic flux."
+        },
+        "hi": {
+          "title": "फैराडे का प्रेरण नियम एवं लेन्ज का नियम",
+          "desc": "प्रेरित विद्युत वाहक बल चुंबकीय फ्लक्स के परिवर्तन की ऋणात्मक समय दर के बराबर होता है।"
+        },
+        "formula_html": "\\varepsilon = -N \\frac{d\\Phi_B}{dt}, \\quad \\Phi_B = \\vec{B} \\cdot \\vec{A} = B A \\cos\\theta"
+      },
+      {
+        "id": "emi-02",
+        "classes": ["12"],
+        "en": {
+          "title": "Self & Mutual Inductance Energy",
+          "desc": "Magnetic energy stored in inductor coil carrying current I."
+        },
+        "hi": {
+          "title": "स्वप्रेरकत्व एवं प्रेरक में संचित चुंबकीय ऊर्जा",
+          "desc": "L स्वप्रेरकत्व वाली कुंडली में धारा प्रवाहित होने पर संचित चुंबकीय स्थितिज ऊर्जा।"
+        },
+        "formula_html": "\\varepsilon = -L \\frac{dI}{dt}, \\quad U_B = \\frac{1}{2} L I^2"
+      },
+      {
+        "id": "emi-03",
+        "classes": ["12"],
+        "en": {
+          "title": "Root Mean Square (RMS) Current & Voltage",
+          "desc": "Effective DC heating equivalent value of AC sinusoidal waveform."
+        },
+        "hi": {
+          "title": "प्रत्यावर्ती धारा का वर्ग-माध्य-मूल मान (RMS Value)",
+          "desc": "प्रत्यावर्ती धारा का प्रभावी तापीय मान जो शिखर मान I0 का लगभग 70.7% होता है।"
+        },
+        "formula_html": "I_{\\text{rms}} = \\frac{I_0}{\\sqrt{2}} \\approx 0.707 I_0, \\quad V_{\\text{rms}} = \\frac{V_0}{\\sqrt{2}}"
+      },
+      {
+        "id": "emi-04",
+        "classes": ["12"],
+        "en": {
+          "title": "Series LCR Impedance & Resonance Frequency",
+          "desc": "Total AC impedance and condition for series electrical resonance."
+        },
+        "hi": {
+          "title": "LCR श्रेणी परिपथ की प्रतिबाधा एवं अनुनाद",
+          "desc": "श्रेणीक्रम LCR परिपथ का कुल अवरोध (प्रतिबाधा Z) एवं अधिकतम धारा हेतु अनुनादी आवृत्ति।"
+        },
+        "formula_html": "Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\quad f_0 = \\frac{1}{2\\pi\\sqrt{LC}}"
+      },
+      {
+        "id": "emi-05",
+        "classes": ["12"],
+        "en": {
+          "title": "Transformer Transformation Ratio",
+          "desc": "Ratio relating secondary to primary voltage, current, and winding turn numbers."
+        },
+        "hi": {
+          "title": "ट्रांसफॉर्मर का परिणमन अनुपात",
+          "desc": "प्राथमिक एवं द्वितीयक कुंडलियों में विभव, धारा तथा फेरों की संख्या का परस्पर संबंध।"
+        },
+        "formula_html": "\\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s} = k"
+      }
+    ]
+  },
+  {
+    "category_en": "Modern Physics, Atoms & Nuclei",
+    "category_hi": "आधुनिक भौतिकी, परमाणु एवं नाभिक",
+    "category_icon": "⚛️",
+    "items": [
+      {
+        "id": "mod-01",
+        "classes": ["11", "12"],
+        "en": {
+          "title": "Planck Quantum Radiation Relation",
+          "desc": "Photon energy directly proportional to radiation electromagnetic frequency."
+        },
+        "hi": {
+          "title": "प्लांक का क्वांटम ऊर्जा सूत्र",
+          "desc": "प्रकाश ऊर्जा के पैकेट (फोटॉन) की ऊर्जा विकिरण की आवृत्ति के समानुपाती होती है।"
+        },
+        "formula_html": "E = h \\nu = \\frac{h c}{\\lambda} \\quad (h = 6.626 \\times 10^{-34} \\text{ J}\\cdot\\text{s})"
+      },
+      {
+        "id": "mod-02",
+        "classes": ["12"],
+        "en": {
+          "title": "Einstein Photoelectric Equation",
+          "desc": "Conservation of photon energy in photoemission with work function phi0."
+        },
+        "hi": {
+          "title": "आइंस्टीन का प्रकाश-विद्युत समीकरण",
+          "desc": "आपतित फोटॉन की ऊर्जा कार्यफलन एवं उत्सर्जित इलेक्ट्रॉन की अधिकतम गतिज ऊर्जा में बदलती है।"
+        },
+        "formula_html": "h \\nu = \\phi_0 + K_{\\text{max}} = h \\nu_0 + e V_s"
+      },
+      {
+        "id": "mod-03",
+        "classes": ["12"],
+        "en": {
+          "title": "de Broglie Matter Wavelength",
+          "desc": "Dual wave-particle nature associating momentum p with de Broglie wavelength lambda."
+        },
+        "hi": {
+          "title": "डी ब्रोग्ली द्रव्य तरंगदैर्घ्य",
+          "desc": "गतिमान सूक्ष्म कण से संबद्ध द्रव्य तरंग की तरंगदैर्घ्य उसके संवेग के व्युत्क्रमानुपाती होती है।"
+        },
+        "formula_html": "\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2m E_k}}"
+      },
+      {
+        "id": "mod-04",
+        "classes": ["12"],
+        "en": {
+          "title": "Bohr Model Hydrogen Energy & Radius",
+          "desc": "Quantized orbital radii and electron energy levels in hydrogenic atoms."
+        },
+        "hi": {
+          "title": "बोर परमाणु मॉडल में त्रिज्या एवं ऊर्जा स्तर",
+          "desc": "हाइड्रोजन परमाणु में nवीं कक्षा की त्रिज्या एवं इलेक्ट्रॉन की कुल स्थिर ऊर्जा।"
+        },
+        "formula_html": "r_n = 0.529 \\frac{n^2}{Z} \\text{ \\AA}, \\quad E_n = -13.6 \\frac{Z^2}{n^2} \\text{ eV}"
+      },
+      {
+        "id": "mod-05",
+        "classes": ["12"],
+        "en": {
+          "title": "Rydberg Spectral Wavelength Formula",
+          "desc": "Wavelength of emitted photon in transition between initial and final orbits."
+        },
+        "hi": {
+          "title": "रिडबर्ग सूत्र (स्पेक्ट्रमी श्रेणियां)",
+          "desc": "इलेक्ट्रॉन के ऊर्जा स्तरों में संक्रमण से उत्सर्जित प्रकाश की तरंगदैर्घ्य गणना।"
+        },
+        "formula_html": "\\frac{1}{\\lambda} = R Z^2 \\left( \\frac{1}{n_1^2} - \\frac{1}{n_2^2} \\right) \\quad (R \\approx 1.097 \\times 10^7 \\text{ m}^{-1})"
+      },
+      {
+        "id": "mod-06",
+        "classes": ["12"],
+        "en": {
+          "title": "Mass-Energy Equivalence & Binding Energy",
+          "desc": "Nuclear mass defect converted into release binding energy (E = mc²)."
+        },
+        "hi": {
+          "title": "द्रव्यमान-ऊर्जा तुल्यता एवं नाभिकीय बंधन ऊर्जा",
+          "desc": "द्रव्यमान क्षति के समतुल्य मुक्त होने वाली विशाल नाभिकीय ऊर्जा।"
+        },
+        "formula_html": "E = \\Delta m \\cdot c^2 \\quad (1 \\text{ amu} \\approx 931.5 \\text{ MeV})"
+      },
+      {
+        "id": "mod-07",
+        "classes": ["12"],
+        "en": {
+          "title": "Radioactive Decay Law & Half-Life",
+          "desc": "Exponential decay of radioisotopes over time and relation to half-life."
+        },
+        "hi": {
+          "title": "रेडियोएक्टिव क्षय नियम एवं अर्द्ध-आयु",
+          "desc": "रेडियोधर्मी नाभिकों के विघटन की दर एवं अर्द्ध-आयु (Half-Life) का संबंध।"
+        },
+        "formula_html": "N(t) = N_0 e^{-\\lambda t}, \\quad T_{1/2} = \\frac{\\ln 2}{\\lambda} = \\frac{0.693}{\\lambda}"
+      }
+    ]
+  }
+]

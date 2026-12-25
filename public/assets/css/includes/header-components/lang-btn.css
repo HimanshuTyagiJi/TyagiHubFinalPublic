@@ -1,0 +1,29 @@
+.lang-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 4px 8px;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+  color: var(--text-primary);
+}
+
+.lang-toggle-btn:hover {
+  background: var(--border-color);
+  color: var(--blue);
+}
+
+.lang-toggle-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.lang-flag-img {
+  width: 16px;
+  height: auto;
+  border-radius: 2px;
+}

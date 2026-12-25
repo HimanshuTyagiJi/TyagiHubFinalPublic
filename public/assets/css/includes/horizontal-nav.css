@@ -1,0 +1,97 @@
+/* =========================================
+   HORIZONTAL SCROLL NAVIGATION (Sub-header)
+   ========================================= */
+
+.horizontal-nav-wrapper {
+  /* Using fixed as explicitly requested by user */
+  position: fixed;
+  top: 65px;
+  z-index: 98; /* Below mobile toggle (99) */
+  
+  /* Very subtle brand glassmorphism background */
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.08), rgba(234, 179, 8, 0.08), rgba(236, 72, 153, 0.08));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+/* DESKTOP LAYOUT (Between sidebars) */
+@media (min-width: 1025px) {
+  .horizontal-nav-wrapper {
+    /* Exact calculation to place it perfectly over main-content */
+    left: calc(max(1.5rem, 50vw - 810px + 1.5rem) + 280px + 2rem);
+    width: calc(100vw - (max(1.5rem, 50vw - 810px + 1.5rem) * 2) - 560px - 4rem);
+    max-width: 948px; /* 1620 - 560(sidebars) - 4rem(gaps) - 3rem(padding) */
+  }
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 1024px) {
+  .horizontal-nav-wrapper {
+    top: 63px;
+    left: 105px;
+    width: calc(100% - 110px);
+    margin-left: 0;
+    border-radius: 8px 0 0 8px;
+  }
+  
+  .horizontal-nav-list {
+    height: 33px !important; /* Adjust internal height */
+  }
+}
+
+[data-theme="dark"] .horizontal-nav-wrapper {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.15), rgba(234, 179, 8, 0.15), rgba(236, 72, 153, 0.15));
+}
+
+.horizontal-nav {
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+  padding: 0 1rem;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none;
+}
+
+/* Force hide scrollbar for Chrome/Safari */
+.horizontal-nav::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+.horizontal-nav-list {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  gap: 0.25rem;
+  height: 44px; /* Slightly taller for touch targets */
+}
+
+.horizontal-nav-list li {
+  display: inline-block;
+}
+
+.horizontal-nav-list li a {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  color: var(--text-primary); /* Auto handles light/dark text */
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-radius: 20px; /* Pill shape */
+}
+
+/* Hover and Active states (Consistent with site buttons) */
+.horizontal-nav-list li a:hover,
+.horizontal-nav-list li.active a {
+  color: var(--white);
+  background: var(--blue);
+}
+

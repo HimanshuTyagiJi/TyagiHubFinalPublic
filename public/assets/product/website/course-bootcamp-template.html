@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index,follow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Education Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300 font-sans">
+    
+    <!-- Top Bar -->
+    <div class="bg-blue-900 text-white py-2 text-sm hidden md:block">
+        <div class="container mx-auto px-4 flex justify-between">
+            <div class="flex gap-4">
+                <span>📞 +1 234 567 8900</span>
+                <span>📧 support@edulearn.com</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-secondary transition">Login</a>
+                <a href="#" class="hover:text-secondary transition">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-bold text-primary flex items-center gap-2">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path></svg>
+                EduLearn
+            </a>
+            
+            <nav class="hidden md:flex gap-6 items-center font-medium">
+                <a href="#" class="text-primary">Home</a>
+                <a href="#" class="hover:text-primary transition">Courses</a>
+                <a href="#" class="hover:text-primary transition">About</a>
+                <a href="#" class="hover:text-primary transition">Instructors</a>
+                <a href="#" class="hover:text-primary transition">Blog</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" class="p-2 bg-gray-100 dark:bg-gray-700 rounded-full hover:bg-gray-200 dark:hover:bg-gray-600 transition">
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+                </button>
+                <button class="md:hidden p-2 text-gray-600 dark:text-gray-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-blue-50 dark:bg-gray-800 py-16 md:py-24">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-secondary font-bold tracking-wider uppercase mb-2 block">100% Quality Courses</span>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">Find The Best Courses & Upgrade Your Skills.</h1>
+                <p class="text-gray-600 dark:text-gray-300 mb-8 text-lg">Learn from industry experts and build a successful career. Join over 50,000 students worldwide.</p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#" class="bg-primary hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg text-center transition">Browse Courses</a>
+                    <a href="#" class="bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-bold py-3 px-8 rounded-lg text-center border border-gray-200 dark:border-gray-600 transition shadow-sm">Learn More</a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl transform -translate-x-10 translate-y-10"></div>
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Students" class="relative rounded-2xl shadow-2xl z-10" title="TyagiHub Media">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="py-12 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800">
+        <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-4xl font-bold text-primary mb-2">50K+</div>
+                <div class="text-gray-500 font-medium">Students Enrolled</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-secondary mb-2">1,200+</div>
+                <div class="text-gray-500 font-medium">Top Courses</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-primary mb-2">350+</div>
+                <div class="text-gray-500 font-medium">Expert Instructors</div>
+            </div>
+            <div>
+                <div class="text-4xl font-bold text-secondary mb-2">100%</div>
+                <div class="text-gray-500 font-medium">Satisfaction Rate</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Courses -->
+    <section class="py-16 md:py-24 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-primary font-bold tracking-wider uppercase mb-2 block">Popular Courses</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Pick A Course To Get Started</h2>
+                <p class="text-gray-600 dark:text-gray-400">Choose from our wide range of professional courses designed by industry experts.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Course Card -->
+                <div class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-600 group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Course" class="w-full h-48 object-cover transform group-hover:scale-105 transition duration-500" title="TyagiHub Media">
+                        <span class="absolute top-4 left-4 bg-secondary text-white text-xs font-bold px-3 py-1 rounded">Development</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex text-secondary text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                <span class="text-gray-500 ml-2">(4.8)</span>
+                            </div>
+                            <span class="font-bold text-primary text-xl">$89.00</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition cursor-pointer">Advanced Web Development Bootcamp</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">Master front-end and back-end development with the latest technologies.</p>
+                        <hr class="border-gray-100 dark:border-gray-600 mb-4">
+                        <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400">
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 40 Hours</span>
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> 1.2k Students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card -->
+                <div class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-600 group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Course" class="w-full h-48 object-cover transform group-hover:scale-105 transition duration-500" title="TyagiHub Media">
+                        <span class="absolute top-4 left-4 bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded">Design</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex text-secondary text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span class="text-gray-300">★</span>
+                                <span class="text-gray-500 ml-2">(4.5)</span>
+                            </div>
+                            <span class="font-bold text-primary text-xl">$59.00</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition cursor-pointer">UI/UX Design Masterclass 2024</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">Learn Figma, user research, and wireframing from industry experts.</p>
+                        <hr class="border-gray-100 dark:border-gray-600 mb-4">
+                        <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400">
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 25 Hours</span>
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> 850 Students</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Course Card -->
+                <div class="bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 dark:border-gray-600 group">
+                    <div class="relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Course" class="w-full h-48 object-cover transform group-hover:scale-105 transition duration-500" title="TyagiHub Media">
+                        <span class="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded">Business</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <div class="flex text-secondary text-sm">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                                <span class="text-gray-500 ml-2">(4.9)</span>
+                            </div>
+                            <span class="font-bold text-primary text-xl">$79.00</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 hover:text-primary transition cursor-pointer">Digital Marketing Strategies</h3>
+                        <p class="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">Grow your business online using SEO, social media, and paid ads.</p>
+                        <hr class="border-gray-100 dark:border-gray-600 mb-4">
+                        <div class="flex justify-between text-sm text-gray-500 dark:text-gray-400">
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 32 Hours</span>
+                            <span class="flex items-center gap-1"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> 2.1k Students</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block bg-primary hover:bg-blue-600 text-white font-bold py-3 px-8 rounded-lg transition">View All Courses</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+            <div>
+                <a href="#" class="text-3xl font-bold text-white flex items-center gap-2 mb-6">
+                    <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"></path></svg>
+                    EduLearn
+                </a>
+                <p class="text-sm mb-6 leading-relaxed">Providing high-quality online education to students worldwide. Unlock your potential today.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 text-lg">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-primary transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Our Courses</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Instructors</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 text-lg">Support</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#" class="hover:text-primary transition">Terms & Conditions</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-primary transition">Help Center</a></li>
+                    <li><a href="#" class="hover:text-primary transition">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-6 text-lg">Newsletter</h4>
+                <p class="text-sm mb-4">Subscribe to our newsletter to get the latest news and offers.</p>
+                <form class="flex">
+                    <input type="email" placeholder="Your email" class="w-full px-4 py-2 rounded-l-md bg-gray-800 border-none focus:ring-2 focus:ring-primary text-sm outline-none text-white">
+                    <button class="bg-primary hover:bg-blue-600 px-4 py-2 rounded-r-md transition text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 border-t border-gray-800 pt-8 text-center text-sm">
+            &copy; 2024 EduLearn. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Dark Mode Script -->
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            lightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            darkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+            if (localStorage.getItem('color-theme')) {
+                if (localStorage.getItem('color-theme') === 'light') {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                }
+            } else {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.setItem('color-theme', 'light');
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.setItem('color-theme', 'dark');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

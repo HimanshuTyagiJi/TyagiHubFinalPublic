@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TyagiHub All-Pages Live Audit & Inspector</title>
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Control Bar */
+    header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .controls-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+    .btn:hover:not(:disabled) {
+      background: #475569;
+      border-color: #64748b;
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: #4f46e5;
+      border-color: #6366f1;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #4338ca;
+    }
+    .btn-pagespeed {
+      background: #059669;
+      border-color: #10b981;
+    }
+    .btn-pagespeed:hover {
+      background: #047857;
+    }
+
+    .page-counter-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .page-input {
+      width: 50px;
+      background: transparent;
+      border: 1px solid #475569;
+      color: #f8fafc;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+      border-radius: 4px;
+      padding: 2px;
+    }
+    .page-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    .category-select {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .url-bar-section {
+      background: #0f172a;
+      border-bottom: 1px solid #334155;
+      padding: 6px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .url-text {
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .url-text b {
+      color: #38bdf8;
+    }
+
+    .device-switcher {
+      display: flex;
+      gap: 4px;
+      background: #1e293b;
+      padding: 2px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+    .device-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .device-btn.active {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    /* Iframe Container */
+    .viewer-wrapper {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: #090d16;
+      position: relative;
+      overflow: hidden;
+    }
+    .iframe-container {
+      width: 100%;
+      height: 100%;
+      transition: width 0.3s ease;
+      background: #ffffff;
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .loading-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .loading-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* File URI Warning Toast */
+    .file-warn-banner {
+      display: none;
+      background: #f59e0b;
+      color: #78350f;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="fileWarnBanner" class="file-warn-banner">
+    ⚠️ You are viewing directly via file://. Browser security restricts embedding full HTTP pages inside local files. Please run <code>node scripts/serve-audit.js</code> or open via <code>https://tyagihub.in/audit-viewer/</code> to enable seamless live iframe loading!
+  </div>
+
+  <header>
+    <div class="brand-section">
+      <span class="brand-badge">INSPECTOR</span>
+      <span class="brand-title">TyagiHub Page Audit</span>
+    </div>
+
+    <div class="controls-main">
+      <button class="btn" id="prevBtn" onclick="navigate(-1)">◀ Prev</button>
+      
+      <div class="page-counter-box">
+        <span>Page</span>
+        <input type="number" id="pageNumberInput" class="page-input" value="1" min="1" onchange="onPageInputChange()">
+        <span>/ <span id="totalPagesSpan">...</span></span>
+      </div>
+
+      <button class="btn" id="nextBtn" onclick="navigate(1)">Next ▶</button>
+
+      <select id="categoryFilter" class="category-select" onchange="filterCategory()">
+        <option value="all">📁 All Active Pages</option>
+        <option value="formula">📐 Formulas & Science</option>
+        <option value="vyakaran">📖 Hindi Vyakaran (39)</option>
+        <option value="tools">🛠️ Online Tools & Converters</option>
+        <option value="posts">🌐 Posts & Guides (40)</option>
+      </select>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <div class="device-switcher">
+        <button class="device-btn active" onclick="setDeviceWidth('100%', this)">💻 Desktop</button>
+        <button class="device-btn" onclick="setDeviceWidth('768px', this)">📱 Tablet</button>
+        <button class="device-btn" onclick="setDeviceWidth('375px', this)">📲 Mobile</button>
+      </div>
+
+      <button class="btn btn-pagespeed" onclick="openPageSpeed()">⚡ PageSpeed</button>
+      <button class="btn" onclick="openCurrentInNewTab()">↗ Open Tab</button>
+    </div>
+  </header>
+
+  <div class="url-bar-section">
+    <div class="url-text">
+      <b>URL:</b> <span id="currentUrlDisplay">Loading sitemap...</span>
+    </div>
+    <button class="btn" style="padding: 3px 8px; font-size: 11px;" onclick="copyCurrentUrl()">📋 Copy</button>
+  </div>
+
+  <div class="viewer-wrapper">
+    <div class="iframe-container" id="iframeContainer">
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div>Loading page...</div>
+      </div>
+      <iframe id="pageIframe" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals"></iframe>
+    </div>
+  </div>
+
+  <script>
+    let allUrls = [];
+    let filteredUrls = [];
+    let currentIndex = 0;
+
+    const iframe = document.getElementById('pageIframe');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const pageInput = document.getElementById('pageNumberInput');
+    const totalPagesSpan = document.getElementById('totalPagesSpan');
+    const currentUrlDisplay = document.getElementById('currentUrlDisplay');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const iframeContainer = document.getElementById('iframeContainer');
+
+    // Detect if running on file:// protocol
+    if (window.location.protocol === 'file:') {
+      document.getElementById('fileWarnBanner').style.display = 'block';
+    }
+
+    // Keyboard Shortcuts (ArrowLeft = Prev, ArrowRight = Next)
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT') return;
+      if (e.key === 'ArrowLeft') navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+    });
+
+    iframe.addEventListener('load', () => {
+      loadingOverlay.classList.remove('active');
+    });
+
+    async function init() {
+      loadingOverlay.classList.add('active');
+      currentUrlDisplay.innerText = 'Fetching active sitemap.xml...';
+
+      try {
+        const res = await fetch('/sitemap.xml');
+        if (res.ok) {
+          const text = await res.text();
+          const matches = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1].trim());
+          if (matches && matches.length > 0) {
+            allUrls = matches;
+          }
+        }
+      } catch (err) {
+        console.warn('Could not fetch sitemap.xml directly, using fallback.', err);
+      }
+
+      if (!allUrls || allUrls.length === 0) {
+        allUrls = [
+          "https://tyagihub.in/",
+          "https://tyagihub.in/class-10/mathematics-formulas/",
+          "https://tyagihub.in/all-physics-formulas/",
+          "https://tyagihub.in/competitive/mathematics-formulas/",
+          "https://tyagihub.in/chemistry/periodic-table/",
+          "https://tyagihub.in/vyakaran/",
+          "https://tyagihub.in/tools/",
+          "https://tyagihub.in/store/"
+        ];
+      }
+
+      filteredUrls = [...allUrls];
+      currentIndex = 0;
+      updateUI();
+      loadCurrentPage();
+    }
+
+    function filterCategory() {
+      const cat = categoryFilter.value;
+      if (cat === 'all') {
+        filteredUrls = [...allUrls];
+      } else if (cat === 'formula') {
+        filteredUrls = allUrls.filter(u => u.includes('formula') || u.includes('class-') || u.includes('chemistry'));
+      } else if (cat === 'vyakaran') {
+        filteredUrls = allUrls.filter(u => u.includes('vyakaran'));
+      } else if (cat === 'tools') {
+        filteredUrls = allUrls.filter(u => u.includes('tools') || u.includes('conversion'));
+      } else if (cat === 'posts') {
+        filteredUrls = allUrls.filter(u => u.includes('discover') || u.includes('shield') || u.includes('learn') || u.includes('cyber-security') || u.includes('technology') || u.includes('apps-and-internet') || u.includes('ai-future'));
+      } else if (cat === 'store') {
+        filteredUrls = allUrls.filter(u => u.includes('store'));
+      }
+
+      currentIndex = 0;
+      updateUI();
+      loadCurrentPage();
+    }
+
+    function updateUI() {
+      const total = filteredUrls.length;
+      totalPagesSpan.innerText = total;
+      pageInput.max = total;
+      pageInput.value = total > 0 ? (currentIndex + 1) : 0;
+
+      prevBtn.disabled = currentIndex <= 0;
+      nextBtn.disabled = currentIndex >= total - 1;
+
+      if (total > 0) {
+        currentUrlDisplay.innerText = filteredUrls[currentIndex];
+      } else {
+        currentUrlDisplay.innerText = 'No pages match the selected category filter.';
+      }
+    }
+
+    function loadCurrentPage() {
+      if (filteredUrls.length === 0) return;
+      loadingOverlay.classList.add('active');
+
+      const fullUrl = filteredUrls[currentIndex];
+      let targetSrc = fullUrl;
+
+      // Smart Same-Origin Resolution
+      // If hosted on tyagihub.in or on a local server, use pathname so X-Frame-Options SAMEORIGIN passes!
+      if (window.location.hostname === 'tyagihub.in' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+        try {
+          const parsed = new URL(fullUrl);
+          targetSrc = parsed.pathname;
+        } catch (e) {}
+      }
+
+      iframe.src = targetSrc;
+    }
+
+    function navigate(delta) {
+      const nextIndex = currentIndex + delta;
+      if (nextIndex >= 0 && nextIndex < filteredUrls.length) {
+        currentIndex = nextIndex;
+        updateUI();
+        loadCurrentPage();
+      }
+    }
+
+    function onPageInputChange() {
+      let val = parseInt(pageInput.value, 10);
+      if (isNaN(val) || val < 1) val = 1;
+      if (val > filteredUrls.length) val = filteredUrls.length;
+      currentIndex = val - 1;
+      updateUI();
+      loadCurrentPage();
+    }
+
+    function setDeviceWidth(width, btn) {
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      iframeContainer.style.width = width;
+    }
+
+    function openCurrentInNewTab() {
+      if (filteredUrls.length > 0) {
+        window.open(filteredUrls[currentIndex], '_blank');
+      }
+    }
+
+    function openPageSpeed() {
+      if (filteredUrls.length > 0) {
+        const u = encodeURIComponent(filteredUrls[currentIndex]);
+        window.open(`https://pagespeed.web.dev/analysis?url=${u}`, '_blank');
+      }
+    }
+
+    function copyCurrentUrl() {
+      if (filteredUrls.length > 0) {
+        navigator.clipboard.writeText(filteredUrls[currentIndex]);
+        alert('URL copied to clipboard: ' + filteredUrls[currentIndex]);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

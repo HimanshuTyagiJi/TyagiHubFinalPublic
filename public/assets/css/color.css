@@ -1,0 +1,177 @@
+:root {
+    --card-accent-1: #3b82f6;
+    --card-accent-2: #10b981;
+    --card-accent-3: #f59e0b;
+    --card-accent-4: #ef4444;
+    --card-accent-5: #8b5cf6;
+    --card-accent-6: #ec4899;
+    
+    --gk-hero-bg: #0d91ff;
+    --gk-hero-dark-bg: #1e293b;
+    --gk-hero-dark-bg-end: #0f172a;
+    --gk-hero-light-bg: #eff6ff;
+    --gk-hero-light-bg-end: #dbeafe;
+    
+    --success-bg: #e6f4ea;
+    --success-border: #ceead6;
+
+    --red: #b30000;
+    --blue: #2f2eff;
+    --purple: #4700b3;
+    --green: #076600;
+    --text-primary: #000;
+    --text-secondary: #4f4f4f;
+    --link-color: #2f2eff;
+    --body-bg: #fff;
+    --header-bg: #fff;
+    --card-bg: #fff;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0,0,0,0.08);
+    --overlay-bg: rgba(0,0,0,0.4);
+    --header-height: 60px;
+    --accent-color: #005B99;
+    --accent-color-transparent: rgba(0, 91, 153, 0.08);
+    --blue-transparent-focus: rgba(0, 91, 153, 0.2);
+    --white: #fff;
+    --card-shadow: 0 2px 8px var(--shadow-color);
+    --footer-bg: #f8f9fa;
+    --footer-text: #4f4f4f;
+    --footer-border: #e0e0e0;
+    --category-badge-bg: #005B99;
+    --border-radius: 25px;
+    --btn: #005B99;
+    --spinner-border: rgba(0,0,0,0.1);
+    --primary-hover-color-color: #0000e6;
+    --danger-color: #e53935;
+    --danger-bg: #f8d7da;
+    --muted-text-color: #495057;
+    --widget-background-color: #fff;
+    --shadow: 0 2px 4px rgba(0,0,0,0.05);
+    --input-bg: #f8f9fa;
+    --button-hover-bg: #f1f3f5;
+    --comment-body-text: #212529;
+    --tbl-border: #e5e7eb;
+    --tbl-head-bg: #f3f4f6;
+    --tbl-hover: #f9fafb;
+    --skeleton-bg: #e0e0e0;
+    
+    /* Nav & Glass Shadows from style.css */
+    --nav-bg: rgba(255, 255, 255, 0.85);
+    --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.1);
+    
+    /* Discover / Shield specific mappings */
+    --bg-surface: var(--card-bg);
+    --bg-surface-alt: #f8f9fa;
+    --text-heading: var(--text-primary);
+    --text-main: var(--text-secondary);
+    --text-muted: var(--muted-text-color);
+    --clr-accent: var(--accent-color);
+    --radius-btn: 8px;
+    --radius-card: 25px;
+
+    /* Tools specific mappings - Fully Dynamic for Light/Dark Mode */
+    --nav-height: var(--header-height, 70px);
+    --clr-bg: var(--body-bg);
+    --clr-bg-2: var(--card-bg);
+    --clr-surface: var(--card-bg);
+    --clr-surface-2: var(--bg-surface-alt);
+    --clr-border: var(--border-color);
+    --clr-border-2: var(--border-color);
+    --clr-heading: var(--text-primary);
+    --clr-text: var(--text-secondary);
+    --clr-text-2: var(--muted-text-color);
+    --clr-text-3: var(--muted-text-color);
+    --clr-accent-2: var(--accent-color);
+    --clr-accent-glow: var(--accent-color-transparent);
+    --clr-stock: var(--success-bg);
+    --clr-shield: var(--danger-color);
+    
+    --font-body: 'Inter', sans-serif;
+    --font-display: 'Inter', sans-serif;
+    --fw-regular: 400;
+    --fw-medium: 500;
+    --fw-semi: 600;
+    --fw-bold: 700;
+    --fw-black: 800;
+    --fs-xs: 0.75rem;
+    --fs-sm: 0.875rem;
+    --fs-base: 1rem;
+    --fs-lg: 1.125rem;
+    --fs-xl: 1.25rem;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-7: 1.75rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+    --ease-fast: 150ms ease;
+    --ease-normal: 250ms ease;
+    --ease-spring: cubic-bezier(0.4, 0, 0.2, 1);
+    --container-max: 1200px;
+    --container-pad: 1.5rem;
+    --lh-loose: 1.6;
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+
+body.dark-mode, html[data-theme="dark"] {
+    --red: #ffd6d6;
+    --blue: #9f94ff;
+    --purple: #ff99db;
+    --green: #116600;
+    --text-primary: #fff;
+    --text-secondary: #dbfff3;
+    --link-color: #ffd6d6;
+    --body-bg: #0e0e20;
+    --header-bg: #242a57;
+    --card-bg: #242a57;
+    --border-color: #434b9e;
+    --shadow-color: rgba(0,0,0,0.3);
+    --overlay-bg: rgba(0,0,0,0.6);
+    --accent-color: #ff3366;
+    --accent-color-transparent: rgba(255, 51, 102, 0.12);
+    --blue-transparent-focus: rgba(255, 51, 102, 0.25);
+    --white: #ffffff;
+    --card-shadow: 0 4px 12px var(--shadow-color);
+    --footer-bg: #000;
+    --footer-text: #dbfff3;
+    --footer-border: #434b9e;
+    --category-badge-bg: #ff3366;
+    --btn: #ff3366;
+    --spinner-border: rgba(255,255,255,0.2);
+    --blue: #9f94ff;
+    --primary-hover-color-color: #bfb8ff;
+    --danger-color: #ef9a9a;
+    --danger-bg: #4a1919;
+    --muted-text-color: #ced4da;
+    --widget-background-color: #242a57;
+    --shadow: 0 2px 8px rgba(0,0,0,0.3);
+    --input-bg: #0e0e20;
+    --button-hover-bg: #434b9e;
+    --comment-body-text: #e9ecef;
+    --skeleton-bg: #434b9e;
+    
+    /* Nav & Glass Shadows from style.css */
+    --nav-bg: rgba(30, 41, 59, 0.85);
+    --shadow-glass: 0 4px 30px rgba(0, 0, 0, 0.5);
+
+    /* Discover / Shield specific mappings */
+    --bg-surface: var(--card-bg);
+    --bg-surface-alt: #1a1e40;
+    --text-heading: var(--text-primary);
+    --text-main: var(--text-secondary);
+    --text-muted: var(--muted-text-color);
+    --clr-accent: var(--accent-color);
+}
+

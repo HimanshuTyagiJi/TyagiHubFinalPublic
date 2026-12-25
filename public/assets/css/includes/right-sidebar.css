@@ -1,0 +1,94 @@
+/* Right Sidebar CSS */
+.layout-sidebar-right {
+  align-self: start; /* CRITICAL for position: sticky to work in CSS Grid! */
+}
+
+
+.sidebar-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.sidebar-card:hover {
+  background-color: var(--bg-surface-2);
+  transform: translateY(-2px);
+}
+
+.sidebar-card-img {
+  width: 60px;
+  height: 60px;
+  background: var(--bg-surface);
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+}
+
+.sidebar-card-content {
+  flex: 1;
+  min-width: 0; /* Prevents overflow */
+}
+
+.sidebar-card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-card-title:hover {
+  color: var(--blue);
+}
+
+.sidebar-card-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.sidebar-ad-box {
+  width: 100%;
+  height: 250px;
+  background: var(--bg-surface-2);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-color);
+  margin-top: 1rem;
+}
+
+.sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.sidebar-list li {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-list li:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Extra space at the bottom for mobile browser bars ONLY */
+@media (max-width: 1024px) {
+  .sidebar-list li:last-child {
+    margin-bottom: 5rem;
+  }
+}

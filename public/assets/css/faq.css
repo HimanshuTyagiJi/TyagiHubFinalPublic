@@ -1,0 +1,166 @@
+/* ============================================================
+   FAQ & ACCORDION SECTION
+   ============================================================ */
+.important-questions-section {
+  border-radius: 25px;
+  padding: 0;
+  margin-bottom: var(--space-10);
+   
+}
+.article-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border-color);
+}
+.animated-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+.article-header h2 {
+  font-size: var(--fs-xl);
+  color: var(--text-primary);
+  font-weight: 700;
+  margin-bottom: var(--space-2);
+}
+.article-header p {
+  font-size: var(--fs-sm);
+  color: var(--muted-text-color);
+  max-width: 60ch;
+  margin: 0 auto;
+}
+.qa-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-8) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.qa-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease-in-out;
+}
+.qa-item:last-child {
+  margin-bottom: 0;
+}
+.qa-item:hover {
+  border-color: var(--accent-color);
+  box-shadow: var(--card-shadow);
+  transform: translateY(-3px);
+}
+.qa-item .question {
+  font-size: var(--fs-base); /* Adjusted down from --fs-md as user felt it was too big */
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+  line-height: 1.5;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-color);
+}
+.qa-item .answer {
+  font-size: var(--fs-base);
+  color: var(--green);
+  font-weight: 600;
+  background: var(--success-bg);
+  border: 1px solid var(--success-border);
+  padding: var(--space-3) var(--space-5);
+  border-radius: 25px;
+  display: inline-block;
+  margin-bottom: var(--space-4);
+}
+.qa-item details {
+  background: var(--card-bg-alt, var(--body-bg));
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  padding: var(--space-4) var(--space-5);
+  transition: all var(--ease-fast);
+}
+.qa-item details[open] {
+  border-color: var(--border-color);
+  background: var(--card-bg);
+}
+.qa-item summary {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--accent-color);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.qa-item summary:hover {
+  color: var(--accent-color-hover, var(--hover-text-4));
+}
+.qa-item .explanation {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+.qa-item .explanation p {
+  margin-bottom: var(--space-3);
+}
+.qa-item .explanation p:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 48rem) {
+  .important-questions-section {
+    padding: 0;
+  }
+}
+
+/* SEO and FAQ Section */
+.seo-faq-section {
+  text-align: left;
+  max-width: 1000px;
+  margin: 0 auto 3rem auto;
+  padding: 0 1.5rem;
+}
+.seo-faq-section .section-title {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+.seo-faq-section .section-subtitle {
+  text-align: left;
+  margin-bottom: 2rem;
+  max-width: 100%;
+}
+.seo-faq-section details {
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  margin-bottom: var(--space-2, 8px);
+  overflow: hidden;
+  background: var(--card-bg);
+}
+.seo-faq-section summary {
+  cursor: pointer;
+  padding: var(--space-4, 16px);
+  font-weight: 550;
+  color: var(--text-primary);
+  font-size: var(--fs-sm, 0.95rem);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.seo-faq-section summary::-webkit-details-marker { display: none; }
+.seo-faq-section summary::after { content: '+'; font-size: 1.2rem; color: var(--accent-color); }
+.seo-faq-section details[open] summary::after { content: '-'; }
+.seo-faq-section .faq-body {
+  padding: var(--space-4, 16px);
+  font-size: var(--fs-sm, 0.95rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  border-top: 1px solid var(--border-color);
+}

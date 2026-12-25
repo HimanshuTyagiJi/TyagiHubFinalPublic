@@ -1,0 +1,52 @@
+/* Hero Section */
+.hero-section {
+  text-align: center;
+  padding: 4rem 1rem;
+  background: var(--body-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Tools Grid */
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .tools-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding: 2rem 0;
+    gap: 2rem;
+  }
+}
+/* Dark Mode Variables (if global styles provide it, fallback handles it) */
+[data-theme="dark"] .hero-section {
+  background: var(--bg-dark, #121212);
+  border-bottom-color: var(--border-dark, #333333);
+}
+
+[data-theme="dark"] .hero-title {
+  color: var(--text-dark, #ffffff);
+}
+
+[data-theme="dark"] .hero-subtitle {
+  color: var(--text-muted-dark, #aaaaaa);
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#140033" />
+      <stop offset="100%" stop-color="#05000a" />
+    </radialGradient>
+
+    <!-- Core Energy Gradient -->
+    <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff00cc" />
+      <stop offset="60%" stop-color="#333399" />
+      <stop offset="100%" stop-color="#05000a" />
+    </radialGradient>
+
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff00cc" />
+      <stop offset="50%" stop-color="#333399" />
+      <stop offset="100%" stop-color="#00f2fe" />
+    </linearGradient>
+
+    <!-- Drop Shadow for 3D depth -->
+    <filter id="shadow3D" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="25" stdDeviation="20" flood-color="#000" flood-opacity="0.9"/>
+    </filter>
+
+    <filter id="neonPink" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bgGlow)" />
+
+  <!-- Outer Tech Ring -->
+  <circle cx="400" cy="400" r="280" fill="none" stroke="#220033" stroke-width="40" filter="url(#shadow3D)" />
+  <circle cx="400" cy="400" r="280" fill="none" stroke="url(#ringGrad)" stroke-width="15" stroke-dasharray="100 20 50 20" filter="url(#neonPink)" opacity="0.8" />
+
+  <!-- Middle Gear Ring -->
+  <g filter="url(#shadow3D)" fill="#111">
+    <path d="M400 180 A220 220 0 1 1 399.9 180 Z" stroke="#333399" stroke-width="30" stroke-dasharray="30 15" />
+  </g>
+  <path d="M400 180 A220 220 0 1 1 399.9 180 Z" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-dasharray="30 15" opacity="0.9" />
+
+  <!-- Inner Spinning Ring -->
+  <circle cx="400" cy="400" r="140" fill="none" stroke="#ff00cc" stroke-width="5" stroke-dasharray="40 10 10 10" filter="url(#neonPink)" />
+
+  <!-- The Reactor Core -->
+  <circle cx="400" cy="400" r="100" fill="url(#coreGrad)" filter="url(#neonPink)" />
+  <circle cx="400" cy="400" r="60" fill="#fff" opacity="0.8" filter="url(#neonPink)" />
+
+  <!-- Energy Nodes -->
+  <g fill="#00f2fe" filter="url(#neonPink)">
+    <circle cx="400" cy="120" r="15" />
+    <circle cx="400" cy="680" r="15" />
+    <circle cx="120" cy="400" r="15" />
+    <circle cx="680" cy="400" r="15" />
+    
+    <circle cx="202" cy="202" r="10" />
+    <circle cx="598" cy="598" r="10" />
+    <circle cx="202" cy="598" r="10" />
+    <circle cx="598" cy="202" r="10" />
+  </g>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1c" />
+      <stop offset="100%" stop-color="#020408" />
+    </linearGradient>
+
+    <!-- 3D Metallic Shield Gradient -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e90ff" />
+      <stop offset="50%" stop-color="#0047ab" />
+      <stop offset="100%" stop-color="#001845" />
+    </linearGradient>
+    
+    <linearGradient id="shieldHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe" />
+      <stop offset="100%" stop-color="#4facfe" />
+    </linearGradient>
+
+    <!-- Neon Glow Filter -->
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- 3D Shadow -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="20" stdDeviation="25" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bgGrad)" />
+
+  <!-- Shield Base (Shadow & 3D Layer) -->
+  <path d="M400 100 L650 200 C650 500, 500 650, 400 750 C300 650, 150 500, 150 200 Z" 
+        fill="#000b1a" filter="url(#dropShadow)" />
+        
+  <!-- Main Shield Body -->
+  <path d="M400 120 L620 210 C620 480, 480 620, 400 710 C320 620, 180 480, 180 210 Z" 
+        fill="url(#shieldGrad)" />
+
+  <!-- Shield Left Highlight (3D Effect) -->
+  <path d="M400 120 L180 210 C180 480, 320 620, 400 710 Z" 
+        fill="rgba(255, 255, 255, 0.15)" />
+
+  <!-- Inner Cyber Lines -->
+  <path d="M400 180 L560 250 C560 450, 450 560, 400 630 C350 560, 240 450, 240 250 Z" 
+        fill="none" stroke="url(#shieldHighlight)" stroke-width="8" opacity="0.6" />
+
+  <!-- Central Glowing Core -->
+  <circle cx="400" cy="400" r="80" fill="#020408" stroke="url(#shieldHighlight)" stroke-width="10" filter="url(#neonGlow)" />
+  <circle cx="400" cy="400" r="40" fill="#00f2fe" filter="url(#neonGlow)" />
+
+  <!-- Circuit Board Traces -->
+  <g stroke="#00f2fe" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M400 320 L400 250 L350 200" />
+    <circle cx="350" cy="200" r="6" fill="#00f2fe" />
+
+    <path d="M320 400 L250 400 L200 350" />
+    <circle cx="200" cy="350" r="6" fill="#00f2fe" />
+
+    <path d="M480 400 L550 400 L600 450" />
+    <circle cx="600" cy="450" r="6" fill="#00f2fe" />
+
+    <path d="M400 480 L400 550 L450 600" />
+    <circle cx="450" cy="600" r="6" fill="#00f2fe" />
+  </g>
+</svg>

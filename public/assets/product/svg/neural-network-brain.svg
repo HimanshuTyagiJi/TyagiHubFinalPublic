@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#001a1a" />
+      <stop offset="100%" stop-color="#000000" />
+    </radialGradient>
+
+    <!-- Crystal Node Gradient -->
+    <radialGradient id="nodeGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#00ffcc" />
+      <stop offset="70%" stop-color="#008066" />
+      <stop offset="100%" stop-color="#003329" />
+    </radialGradient>
+
+    <filter id="cyberGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="shadow3D" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="10" dy="15" stdDeviation="10" flood-color="#000" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)" />
+
+  <!-- Abstract Brain Outline (Right hemisphere) -->
+  <path d="M400 150 C450 150, 520 180, 580 250 C630 310, 650 380, 630 460 C610 530, 550 580, 480 620 C430 650, 400 650, 400 650 C400 650, 370 650, 320 620 C250 580, 190 530, 170 460 C150 380, 170 310, 220 250 C280 180, 350 150, 400 150 Z" 
+        fill="#001111" stroke="#004d40" stroke-width="4" filter="url(#shadow3D)" />
+
+  <!-- Neural Connections -->
+  <g stroke="#00ffcc" stroke-width="3" opacity="0.6" filter="url(#cyberGlow)">
+    <line x1="400" y1="200" x2="480" y2="280" />
+    <line x1="480" y1="280" x2="560" y2="350" />
+    <line x1="560" y1="350" x2="530" y2="480" />
+    <line x1="530" y1="480" x2="440" y2="550" />
+    <line x1="440" y1="550" x2="360" y2="550" />
+    <line x1="360" y1="550" x2="270" y2="480" />
+    <line x1="270" y1="480" x2="240" y2="350" />
+    <line x1="240" y1="350" x2="320" y2="280" />
+    <line x1="320" y1="280" x2="400" y2="200" />
+    
+    <line x1="400" y1="200" x2="400" y2="350" />
+    <line x1="400" y1="350" x2="480" y2="280" />
+    <line x1="400" y1="350" x2="320" y2="280" />
+    <line x1="400" y1="350" x2="450" y2="450" />
+    <line x1="400" y1="350" x2="350" y2="450" />
+    <line x1="450" y1="450" x2="530" y2="480" />
+    <line x1="350" y1="450" x2="270" y2="480" />
+    <line x1="450" y1="450" x2="350" y2="450" />
+    <line x1="450" y1="450" x2="440" y2="550" />
+    <line x1="350" y1="450" x2="360" y2="550" />
+  </g>
+
+  <!-- Glowing Nodes -->
+  <g fill="url(#nodeGrad)" filter="url(#cyberGlow)">
+    <circle cx="400" cy="200" r="18" />
+    <circle cx="480" cy="280" r="22" />
+    <circle cx="560" cy="350" r="15" />
+    <circle cx="530" cy="480" r="25" />
+    <circle cx="440" cy="550" r="18" />
+    
+    <circle cx="360" cy="550" r="18" />
+    <circle cx="270" cy="480" r="25" />
+    <circle cx="240" cy="350" r="15" />
+    <circle cx="320" cy="280" r="22" />
+    
+    <circle cx="400" cy="350" r="30" />
+    <circle cx="450" cy="450" r="20" />
+    <circle cx="350" cy="450" r="20" />
+  </g>
+
+  <!-- Data Particles -->
+  <g fill="#ffffff" opacity="0.8" filter="url(#cyberGlow)">
+    <circle cx="440" cy="240" r="4" />
+    <circle cx="520" cy="315" r="5" />
+    <circle cx="490" cy="415" r="4" />
+    <circle cx="445" cy="500" r="6" />
+    <circle cx="400" cy="550" r="3" />
+    
+    <circle cx="360" cy="240" r="4" />
+    <circle cx="280" cy="315" r="5" />
+    <circle cx="310" cy="415" r="4" />
+    <circle cx="355" cy="500" r="6" />
+  </g>
+</svg>

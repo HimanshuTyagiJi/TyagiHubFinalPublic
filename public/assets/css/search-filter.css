@@ -1,0 +1,47 @@
+.global-search-box {
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto 35px;
+  position: relative;
+  border-radius: 25px;
+  padding: 2.5px; /* Border thickness */
+  background: linear-gradient(90deg, var(--accent-color), var(--blue), var(--card-accent-1), var(--accent-color));
+  background-size: 300% 100%;
+  animation: search-border-glow 4s linear infinite;
+}
+
+@keyframes search-border-glow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 150% 50%; }
+}
+
+.global-search-input {
+  width: 100%;
+  padding: 18px 25px 18px 55px;
+  border-radius: 25px;
+  border: none;
+  background: var(--input-bg);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.global-search-input:focus {
+  outline: none;
+  box-shadow: 0 0 20px var(--blue-transparent-focus);
+  background: var(--card-bg);
+}
+
+.global-search-box::before {
+  content: "🔍";
+  position: absolute;
+  left: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  z-index: 2;
+}

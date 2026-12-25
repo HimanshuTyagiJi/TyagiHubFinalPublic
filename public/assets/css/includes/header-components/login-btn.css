@@ -1,0 +1,12 @@
+/* Login Button */
+.th-nav-auth-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 5px;
+}
+
+.th-nav-auth-container .btn-primary {
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}

@@ -1,0 +1,27 @@
+/* ============================================================
+   CALL TO ACTION (CTA) SECTION
+   ============================================================ */
+.cta-section {
+  background: var(--card-bg-alt, var(--bg-3));
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  padding: var(--space-8);
+  text-align: center;
+}
+[data-theme="light"] .cta-section {
+  background: linear-gradient(135deg, var(--gk-hero-light-bg) 0%, var(--gk-hero-light-bg-end) 100%);
+  border-color: var(--border-color);
+}
+.cta-section h2 {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+.cta-section p {
+  font-size: var(--fs-sm);
+  color: var(--text-secondary);
+  max-width: 50ch;
+  margin: 0 auto var(--space-6);
+  line-height: 1.5;
+}

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="robots" content="index,follow">
+    <meta charset="UTF-8">
+    <title>4-Page TyagiHub Study Manual</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+        }
+        .page-container {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            padding: 40px;
+            box-sizing: border-box;
+            background-color: #ffffff;
+        }
+        
+        /* Word Page Break styling */
+        .page-break {
+            page-break-before: always;
+            break-before: page;
+            clear: both;
+            mso-break-type: section-break;
+            height: 1px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Typography & Alignment */
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .text-justify {
+            text-align: justify;
+        }
+        
+        /* Titles and Font Sizes */
+        .doc-title {
+            font-size: 26pt;
+            font-weight: bold;
+            color: #1e1b4b;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #4f46e5;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+        .subsection-title {
+            font-size: 14pt;
+            font-weight: bold;
+            color: #0f172a;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        /* Colored Callout / Background boxes */
+        .banner-highlight {
+            background-color: #e0e7ff;
+            border-left: 6px solid #4f46e5;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 11pt;
+            color: #3730a3;
+        }
+        .warning-box {
+            background-color: #fee2e2;
+            border-left: 6px solid #ef4444;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 11pt;
+            color: #991b1b;
+        }
+        .success-box {
+            background-color: #dcfce7;
+            border-left: 6px solid #22c55e;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 11pt;
+            color: #166534;
+        }
+        
+        /* Beautiful Styled Tables */
+        .styled-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10.5pt;
+        }
+        .styled-table th {
+            background-color: #4f46e5;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 12px;
+            border: 1px solid #ddd;
+        }
+        .styled-table td {
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .styled-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .styled-table tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Lists */
+        ul.custom-list {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+        ul.custom-list li {
+            margin-bottom: 8px;
+            font-size: 11pt;
+        }
+
+        /* Print Media queries for high-fidelity browser print rendering */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .page-container {
+                padding: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+            .page-break {
+                page-break-before: always !important;
+                break-before: page !important;
+                display: block !important;
+                height: 0 !important;
+                margin: 0 !important;
+                border: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <!-- PAGE 1 START -->
+        <div class="text-center" style="padding-top: 50px; padding-bottom: 50px;">
+            <div class="doc-title">TYAGIHUB COMPLETE SOLVED STUDY MANUAL</div>
+            <p style="font-size: 14pt; color: #475569; font-weight: 500; margin-bottom: 30px;">
+                Subject: Advanced Full-Stack & Secure Document Protection
+            </p>
+            
+            <div class="banner-highlight" style="text-align: left; max-width: 600px; margin: auto;">
+                <strong>📌 Premium Quality Verified Material</strong><br>
+                This manual has been compiled by top subject matter experts and verified by TyagiHub Store for exact syllabus coverage, step-by-step descriptive answers, and complete accuracy.
+            </div>
+
+            <div style="margin-top: 60px; font-size: 11pt; color: #64748b;">
+                <p><strong>Published By:</strong> TyagiHub Digital Store</p>
+                <p><strong>Support Email:</strong> golutyagi9710@gmail.com</p>
+                <p><strong>Authorized Access Token Required</strong></p>
+                <p style="font-family: monospace; font-size: 9pt; background: #f1f5f9; padding: 6px; display: inline-block; border-radius: 4px;">
+                    SECURE-LICENSE-ID: TH-8921A-X920B
+                </p>
+            </div>
+        </div>
+        <!-- PAGE 1 END -->
+
+        <!-- PAGE BREAK -->
+        <div class="page-break"></div>
+
+        <!-- PAGE 2 START -->
+        <div>
+            <div class="section-title">CHAPTER 1: Introduction to Web Architectures</div>
+            <p class="text-justify" style="font-size: 11pt;">
+                Modern web architectures rely heavily on decoupled front-ends and highly-scalable back-ends. The split between the presentation layer (using frameworks like React or Vue) and the application processing layer (using Node.js, Python, or Go) allows developers to optimize performance, caching, and distribution.
+            </p>
+
+            <div class="subsection-title">1.1 Core Components of a Full-Stack System</div>
+            <p style="font-size: 11pt;">
+                Every interactive digital system consists of three crucial, interconnected modules:
+            </p>
+            <ul class="custom-list">
+                <li><strong>The Client (Frontend):</strong> Renders the visual components, tracks user interactions, and styles elements dynamically using utilities like Tailwind CSS.</li>
+                <li><strong>The Server (Backend API):</strong> Handles security authentication, processes core transactions, and serves restricted assets only upon token authorization.</li>
+                <li><strong>The Database (Data Persistence):</strong> Stores records securely. This can be relational (Cloud SQL/PostgreSQL) or document-oriented (Firebase Firestore).</li>
+            </ul>
+
+            <div class="warning-box">
+                <strong>⚠️ Architectural Risk:</strong> Exposing API secret keys or payment parameters in client-side code invites complete compromise. Always proxy critical external interactions through server-side secure routes.
+            </div>
+        </div>
+        <!-- PAGE 2 END -->
+
+        <!-- PAGE BREAK -->
+        <div class="page-break"></div>
+
+        <!-- PAGE 3 START -->
+        <div>
+            <div class="section-title">CHAPTER 2: Dynamic Styling and Table Renders</div>
+            <p style="font-size: 11pt;">
+                This page demonstrates that complex components, formatted tables, borders, cell styling, text alignment, and font sizes are perfectly preserved across both Microsoft Word (DOC) and PDF formats.
+            </p>
+
+            <div class="subsection-title">2.1 Database Comparison Matrix</div>
+            <table class="styled-table">
+                <thead>
+                    <tr>
+                        <th style="width: 25%;">Feature Name</th>
+                        <th style="width: 35%; background-color: #4338ca;">Relational (SQL)</th>
+                        <th style="width: 40%; background-color: #312e81;">NoSQL (Firestore)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Schema Rigidity</strong></td>
+                        <td style="color: #0f172a;">Strict pre-defined schema required</td>
+                        <td style="color: #475569;">Dynamic schema-less document structure</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Scaling Pattern</strong></td>
+                        <td>Vertically (or Horizontally with Spanner)</td>
+                        <td style="background-color: #f0fdf4; color: #166534; font-weight: bold;">Horizontally Scalable natively</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transaction Support</strong></td>
+                        <td style="background-color: #eff6ff; color: #1e40af; font-weight: bold;">ACID compliant, robust</td>
+                        <td>ACID compliant within single documents</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best Suited For</strong></td>
+                        <td>Financial ledger accounts, structured relations</td>
+                        <td>Real-time collaboration, chats, fast updates</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="success-box">
+                <strong>✔ Recommendation:</strong> For typical SaaS applications, use <strong>Firestore</strong> due to its near-zero setup, fast real-time notifications, and scale-to-zero pricing. For relational, deep-nested analytical ledgers, use <strong>PostgreSQL</strong>.
+            </div>
+        </div>
+        <!-- PAGE 3 END -->
+
+        <!-- PAGE BREAK -->
+        <div class="page-break"></div>
+
+        <!-- PAGE 4 START -->
+        <div>
+            <div class="section-title">CHAPTER 3: Security & Authorization Protocols</div>
+            <p style="font-size: 11pt;">
+                To guarantee content safety, TyagiHub employs DRM (Digital Rights Management) layers that prevent inspection while providing premium customers with verified high-fidelity documents upon authorization.
+            </p>
+
+            <div class="subsection-title">3.1 Terms and Support Information</div>
+            <p style="font-size: 10pt; color: #475569;">
+                By downloading and unlocking this manual, you agree to the following conditions:
+            </p>
+            <ul class="custom-list" style="font-size: 10pt; color: #475569;">
+                <li>The file is licensed to you for single-user personal academic or professional use.</li>
+                <li>Redistribution, uploading to shared drives, or reselling this solved material is strictly prohibited.</li>
+                <li>For any clarification, questions, or customization requests, please contact our helpline.</li>
+            </ul>
+
+            <div style="margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px;" class="text-center">
+                <p style="font-size: 11pt; font-weight: bold; color: #1e1b4b; margin: 0;">THANK YOU FOR YOUR TRUST</p>
+                <p style="font-size: 9.5pt; color: #64748b; margin-top: 4px;">TyagiHub Stores • Unleashing Secure Educational Content</p>
+            </div>
+        </div>
+        <!-- PAGE 4 END -->
+    </div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* ============================================================
+   AUTHOR PROFILE & META
+   ============================================================ */
+.post-meta-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  max-width: 1000px;
+  margin: 0 auto var(--space-8);
+  padding: var(--space-3) var(--space-4);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+  box-shadow: var(--shadow);
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.author-avatar svg {
+  width: 40px;
+  height: 40px;
+  border-radius: 25px;
+}
+.author-details {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--muted-text-color);
+  line-height: 1.4;
+}
+.author-details .author.vcard {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.author-details a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.author-status.verified {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+}
+.verified-author {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.author-status.verified svg {
+  vertical-align: middle;
+  fill: var(--accent-color, var(--accent-color));
+  display: inline-block;
+}
+@media (max-width: 48rem) {
+  .post-meta-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

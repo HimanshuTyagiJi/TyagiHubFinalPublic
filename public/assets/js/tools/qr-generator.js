@@ -335,13 +335,41 @@ function exportQR(fmt) {
   dlCanvas(exp,fmt);
 }
 
+/* Use the same Blob URL + attached download link flow as the image tools.
+   Android WebView's download handler can read the Blob URL; keep it alive
+   briefly after the click so its asynchronous file read can finish. */
+function downloadQRBlob(blob,fmt) {
+  if (!blob || !blob.size) {
+    qrToast('Unable to create the QR file. Please try again.');
+    return;
+  }
+
+  let url, a;
+  try {
+    url = URL.createObjectURL(blob);
+    a = document.createElement('a');
+    a.href = url;
+    a.download = `tyagihub-qr.${fmt}`;
+    document.body.appendChild(a);
+    a.click();
+    qrToast(`QR ${fmt.toUpperCase()} download requested.`);
+  } catch (err) {
+    console.error('QR download error:', err);
+    qrToast('Unable to start the QR download. Please try again.');
+  } finally {
+    if (a && a.parentNode) a.parentNode.removeChild(a);
+    if (url) setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+}
+
 function dlCanvas(c,fmt) {
   const mime=fmt==='jpg'?'image/jpeg':'image/png';
-  const a=document.createElement('a');
-  a.download=`tyagihub-qr.${fmt}`;
-  a.href=c.toDataURL(mime,0.95);
-  a.click();
-  qrToast(`✅ Downloaded QR code as ${fmt.toUpperCase()}!`);
+  try {
+    c.toBlob(blob => downloadQRBlob(blob,fmt), mime, 0.95);
+  } catch (err) {
+    console.error('QR image export error:', err);
+    qrToast('Unable to create the QR image. Please try again.');
+  }
 }
 
 function exportSVG() {
@@ -360,11 +388,7 @@ function exportSVG() {
       rects+=`<rect x="${M+x*scale}" y="${M+y*scale}" width="${scale}" height="${scale}" fill="${fg}"/>`;
   }
   const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${total}" height="${total}" viewBox="0 0 ${total} ${total}"><rect width="${total}" height="${total}" fill="${bg}"/>${rects}</svg>`;
-  const a=document.createElement('a');
-  a.download='tyagihub-qr.svg';
-  a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-  a.click();
-  qrToast('✅ Downloaded scalable SVG vector!');
+  downloadQRBlob(new Blob([svg],{type:'image/svg+xml'}),'svg');
 }
 
 /* ── Copy Image ── */

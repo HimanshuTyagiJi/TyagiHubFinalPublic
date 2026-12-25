@@ -1,6 +1,10 @@
 name: Hidden Build and Deploy
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
   repository_dispatch:
     types: [build_site]
   workflow_dispatch:

@@ -1,11 +1,20 @@
-document.addEventListener("DOMContentLoaded", () => {
+function initDiscover() {
     const searchInput = document.getElementById("discover-search");
     const postWrapper = document.getElementById("post-wrapper");
     const categoryButtons = [...document.querySelectorAll(".discover-cat-btn")];
-    const paginationNav = document.getElementById("pagination-nav");
-    if (!searchInput || !postWrapper || !paginationNav) return;
+    if (!searchInput || !postWrapper) return;
 
     const isHindi = (document.documentElement.lang || "en") === "hi";
+    // The static builder omits this element when there is only one page.
+    // Create it so category, search and share initialization never depend on pagination.
+    let paginationNav = document.getElementById("pagination-nav");
+    if (!paginationNav) {
+        paginationNav = document.createElement("nav");
+        paginationNav.id = "pagination-nav";
+        paginationNav.className = "pagination-center discover-pagination";
+        paginationNav.setAttribute("aria-label", isHindi ? "गाइड पृष्ठ नेविगेशन" : "Pagination Navigation");
+        postWrapper.after(paginationNav);
+    }
     const baseUrl = (window.siteBaseUrl || "https://tyagihub.in").replace(/\/$/, "");
     const labels = isHindi ? {
         read: "आर्टिकल पढ़ें", readLabel: "पूरा आर्टिकल पढ़ें: ", share: "शेयर करें: ",
@@ -148,8 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>`;
         }).join("");
         renderPagination(totalPages);
-        const staticPagination = document.querySelector(".static-pagination");
-        if (staticPagination) staticPagination.style.display = "none";
+        paginationNav.classList.remove("static-pagination");
     }
 
     function renderPagination(totalPages) {
@@ -254,4 +262,10 @@ document.addEventListener("DOMContentLoaded", () => {
     currentCategory = readCategory();
     updateCategoryButtons();
     if (currentCategory !== "all") refreshPosts();
-});
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDiscover, { once: true });
+} else {
+    initDiscover();
+}

@@ -9,6 +9,41 @@
   html.is-app .app-only-mobile-links {
     display: block;
   }
+  /* App drawer: keep the complete menu above bottom navigation and scroll only its contents. */
+  html.is-app .main-header:has(#mobile-sidebar.active) {
+    z-index: 10010 !important;
+  }
+  @supports not selector(:has(*)) {
+    html.is-app body.no-scroll .main-header {
+      z-index: 10010 !important;
+    }
+  }
+  html.is-app #mobile-sidebar {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  html.is-app #sidebar-backdrop {
+    height: 100vh;
+    height: 100dvh;
+  }
+  html.is-app #mobile-sidebar .mobile-sidebar-header {
+    flex: 0 0 auto;
+  }
+  html.is-app #mobile-sidebar .mobile-sidebar-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  html.is-app #mobile-sidebar .app-only-mobile-links {
+    flex-shrink: 0;
+  }
   /* Mobile App Mode (<= 960px): expand main-content to full width; >= 961px keeps website left & right sidebars */
   @media (max-width: 960px) {
     html.is-app .container {

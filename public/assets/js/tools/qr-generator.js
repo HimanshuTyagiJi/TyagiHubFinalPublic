@@ -73,7 +73,16 @@ function applyQuickColor(fg, bg, el) {
 function toggleColorDrawer() {
   const drawer = document.getElementById('qr-custom-drawer');
   if(drawer) {
-    drawer.classList.toggle('open');
+    const open = drawer.classList.toggle('open');
+    const toggle = document.getElementById('qr-advanced-toggle');
+    if (toggle) toggle.setAttribute('aria-expanded', String(open));
+    if (window.matchMedia('(max-width: 599px)').matches) {
+      if (open) drawer.scrollIntoView({ block: 'start', behavior: 'auto' });
+      else if (toggle) {
+        toggle.focus({ preventScroll: true });
+        toggle.scrollIntoView({ block: 'center', behavior: 'auto' });
+      }
+    }
   }
 }
 
@@ -83,7 +92,10 @@ function switchType(t, btn) {
   
   // Update Tab buttons active state
   document.querySelectorAll('.qr-tab-btn').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+  const activeTab = btn || document.querySelector('.qr-tab-btn[data-type="' + t + '"]');
+  if(activeTab) activeTab.classList.add('active');
+  const mobileSelect = document.getElementById('qr-type-select');
+  if (mobileSelect) mobileSelect.value = t;
   
   // Update Dynamic Heading
   const heading = document.getElementById('qr-dynamic-heading');
@@ -167,7 +179,20 @@ function buildStr() {
 /* ── Generate QR ── */
 function generateQR() {
   const data = buildStr();
-  if(!data) { setExport(false); return; }
+  if(!data) {
+    const wrap = document.getElementById('qr-canvas-wrap');
+    if (wrap) {
+      wrap.querySelector('#qr-inner')?.remove();
+      wrap.style.background = '';
+    }
+    const ph = document.getElementById('qr-ph');
+    const logo = document.getElementById('qr-logo-img');
+    if (ph) ph.style.display = '';
+    if (logo) logo.style.display = 'none';
+    qrReady = false;
+    setExport(false);
+    return;
+  }
 
   const fg   = document.getElementById('qr-fg')?.value || '#000000';
   const bg   = document.getElementById('qr-bg')?.value || '#ffffff';
@@ -206,6 +231,12 @@ function generateQR() {
     qrReady = true;
     setExport(true);
   } catch(err) {
+    inner.remove();
+    if (ph) ph.style.display = '';
+    if (logoImg) logoImg.style.display = 'none';
+    qrReady = false;
+    setExport(false);
+    qrToast('Unable to generate QR. Try shorter content.');
     console.error("QR Generation error:", err);
   }
 }
@@ -341,14 +372,15 @@ async function copyQRImage() {
   const c = getCanvas();
   if(!c) { qrToast('⚠️ Generate a QR code first!'); return; }
   try {
-    c.toBlob(async (blob) => {
-      if(!blob) return;
-      const item = new ClipboardItem({'image/png': blob});
-      await navigator.clipboard.write([item]);
-      qrToast('📋 QR Code copied to clipboard!');
-    }, 'image/png');
+    if (!navigator.clipboard?.write || typeof ClipboardItem === 'undefined') {
+      throw new Error('Clipboard images not supported');
+    }
+    const blob = await new Promise(resolve => c.toBlob(resolve, 'image/png'));
+    if (!blob) throw new Error('Unable to create image');
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    qrToast('📋 QR Code copied to clipboard!');
   } catch(err) {
-    qrToast('⚠️ Copy not supported in this browser.');
+    qrToast('Image copy is unavailable. Use Save PNG instead.');
   }
 }
 

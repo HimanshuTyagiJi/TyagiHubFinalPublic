@@ -1,0 +1,39 @@
+/* App-only homepage styles shared by English and Hindi homepage. */
+.app-only-home { display: none; }
+  html.is-app .fixed-bg,
+  html.is-app .homepage-wrapper { display: none !important; }
+  html.is-app .app-only-home { display: block !important; padding: 14px 14px 28px !important; max-width: 600px !important; margin: 0 auto !important; }
+  html.is-app .app-hero-box { position: relative !important; overflow: hidden !important; padding: 18px !important; border-radius: 16px !important; background: linear-gradient(135deg, rgba(37,99,235,0.09) 0%, rgba(22,163,74,0.08) 35%, rgba(245,158,11,0.08) 70%, rgba(220,38,38,0.08) 100%), var(--bg-card, #ffffff) !important; border: 1px solid rgba(100,116,139,0.16) !important; box-shadow: 0 3px 12px rgba(0,0,0,0.04) !important; margin-bottom: 16px !important; }
+  html.is-app .app-hero-wm { position: absolute !important; right: -14px !important; top: 50% !important; transform: translateY(-50%) !important; width: 120px !important; height: 120px !important; opacity: 0.10 !important; pointer-events: none !important; z-index: 0 !important; }
+  html.is-app .app-hero-box > *:not(.app-hero-wm) { position: relative !important; z-index: 1 !important; }
+  html.is-app .app-hero-badge { display: inline-block !important; padding: 3px 10px !important; border-radius: 999px !important; background: rgba(37,99,235,0.12) !important; color: #2563eb !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: 0.3px !important; margin-bottom: 8px !important; }
+  html.is-app .app-hero-box h1 { font-size: 20px !important; font-weight: 800 !important; margin: 0 0 6px !important; color: var(--text-main, #0f172a) !important; opacity: 1 !important; }
+  html.is-app .app-hero-box p { font-size: 13px !important; line-height: 1.55 !important; margin: 0 !important; color: var(--text-muted, #475569) !important; opacity: 1 !important; }
+  html.is-app .app-cards-stack { display: flex !important; flex-direction: column !important; gap: 16px !important; }
+  html.is-app .app-card { display: block !important; border-radius: 16px !important; overflow: hidden !important; background: var(--bg-card, #ffffff) !important; border: 1px solid rgba(100,116,139,0.18) !important; box-shadow: 0 3px 12px rgba(0,0,0,0.06) !important; padding: 0 !important; margin: 0 !important; height: auto !important; min-height: 0 !important; }
+  html.is-app .app-card-img { width: 100% !important; height: auto !important; aspect-ratio: 16 / 9 !important; object-fit: cover !important; display: block !important; margin: 0 !important; padding: 0 !important; }
+  html.is-app .app-card-content { padding: 14px 16px 16px !important; display: block !important; }
+  html.is-app .app-card-content h2 { font-size: 16.5px !important; font-weight: 700 !important; margin: 0 0 10px !important; color: var(--text-main, #0f172a) !important; opacity: 1 !important; }
+  html.is-app .app-tools-row { display: grid !important; grid-template-columns: repeat(5, 1fr) !important; gap: 6px !important; margin-bottom: 12px !important; }
+  html.is-app .app-tool-mini { display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: 5px !important; padding: 10px 4px !important; border-radius: 10px !important; background: rgba(37,99,235,0.08) !important; text-decoration: none !important; color: var(--text-main, #0f172a) !important; font-size: 10.5px !important; font-weight: 600 !important; text-align: center !important; }
+  html.is-app .app-tool-mini svg { width: 20px !important; height: 20px !important; stroke: #2563eb !important; fill: none !important; stroke-width: 2 !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+  html.is-app .app-post-list { display: flex !important; flex-direction: column !important; gap: 10px !important; }
+  html.is-app .app-post-item { display: flex !important; align-items: center !important; gap: 12px !important; padding: 8px !important; border-radius: 12px !important; background: rgba(100,116,139,0.07) !important; text-decoration: none !important; color: var(--text-main, #0f172a) !important; }
+  html.is-app .app-post-thumb { width: 76px !important; height: 54px !important; border-radius: 8px !important; object-fit: cover !important; flex-shrink: 0 !important; display: block !important; background: #e2e8f0 !important; }
+  html.is-app .app-post-title { font-size: 13.5px !important; font-weight: 600 !important; line-height: 1.35 !important; color: var(--text-main, #0f172a) !important; margin: 0 !important; display: -webkit-box !important; -webkit-line-clamp: 2 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+  html.is-app .app-card-btn { display: block !important; width: 100% !important; text-align: center !important; padding: 11px 14px !important; border-radius: 10px !important; background: #2563eb !important; color: #ffffff !important; font-size: 14px !important; font-weight: 600 !important; text-decoration: none !important; box-sizing: border-box !important; opacity: 1 !important; }
+  html.is-app[data-theme="dark"] .app-hero-box { background: linear-gradient(135deg, rgba(37,99,235,0.16) 0%, rgba(22,163,74,0.12) 35%, rgba(245,158,11,0.12) 70%, rgba(220,38,38,0.12) 100%), #1e293b !important; border-color: rgba(255,255,255,0.12) !important; }
+  html.is-app[data-theme="dark"] .app-card,
+  html.is-app[data-theme="dark"] .app-footer-note { background: #1e293b !important; border-color: rgba(255,255,255,0.1) !important; }
+  html.is-app[data-theme="dark"] .app-hero-box h1,
+  html.is-app[data-theme="dark"] .app-card-content h2,
+  html.is-app[data-theme="dark"] .app-post-title,
+  html.is-app[data-theme="dark"] .app-tool-mini,
+  html.is-app[data-theme="dark"] .app-footer-note h3 { color: #f1f5f9 !important; }
+  html.is-app[data-theme="dark"] .app-hero-box p,
+  html.is-app[data-theme="dark"] .app-footer-note p { color: #cbd5e1 !important; }
+  html.is-app[data-theme="dark"] .app-post-item { background: rgba(255,255,255,0.06) !important; }
+  html.is-app[data-theme="dark"] .app-tool-mini { background: rgba(59,130,246,0.16) !important; }
+  html.is-app .app-footer-note { padding: 14px 16px !important; border-radius: 14px !important; background: var(--bg-card, #ffffff) !important; border: 1px solid rgba(100,116,139,0.16) !important; }
+  html.is-app .app-footer-note h3 { font-size: 14.5px !important; font-weight: 700 !important; margin: 0 0 5px !important; color: var(--text-main, #0f172a) !important; }
+  html.is-app .app-footer-note p { font-size: 12.5px !important; line-height: 1.55 !important; margin: 0 !important; color: var(--text-muted, #475569) !important; }

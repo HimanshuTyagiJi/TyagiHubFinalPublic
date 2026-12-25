@@ -49,12 +49,27 @@ jobs:
           token: ${{ github.token }}
           persist-credentials: true
 
-      - name: Sync public folder into public repository
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+      - name: Sync safe generated web files to public repository
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p public-repo/public
-          rsync -a --delete ./public/ ./public-repo/public/
+          # Do not copy server-side/source files or known secret-bearing script files
+          # to a public Git repository. Website build/deployment is unchanged.
+          rsync -a --delete \
+            --exclude='*.gs' \
+            --exclude='*.map' \
+            --exclude='server.cjs' \
+            ./public/ ./public-repo/public/
+          if grep -REl '(github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{25,}|(TG_BOT_TOKEN|ONESIGNAL_REST_KEY|RAZORPAY_KEY_SECRET)[[:space:]]*=[[:space:]]*["'\''"][^"'\'']+)' public-repo/public --include='*.js' --include='*.html' --include='*.json' 2>/dev/null; then
+            echo "::error::Potential secret found; refusing to push generated public files."
+            exit 1
+          fi
           cd public-repo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -65,11 +80,6 @@ jobs:
           else
             echo "Generated public files are already up to date."
           fi
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
 
   deploy:
     environment:

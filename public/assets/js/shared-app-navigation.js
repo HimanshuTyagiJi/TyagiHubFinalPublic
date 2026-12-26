@@ -43,6 +43,9 @@
     var el = document.querySelector('#app-bottom-nav [data-nav="' + active + '"]');
     if (el) el.classList.add('active');
 
+    // Legal and support pages use the standard app header, not the post reader.
+    if (/^\/(?:hi\/)?(?:about|contact|privacy-policy|terms|disclaimer|dmca|delete-account)(?:\/|$)/i.test(p) || document.querySelector('.legal-shell')) return;
+
     // DailyHunt-style Post Reader in App Mode
     var isPostPage = document.querySelector('.post-nav-container, .share-wrapper, .post-content, .article-content, .entry-content, article, .post-header, .article-header') && !document.querySelector('.tools-page, .discover-feed-section, .shield-feed-section, .homepage-wrapper');
     if (isPostPage) {

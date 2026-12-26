@@ -35,13 +35,24 @@
     }
     if (!document.documentElement.classList.contains('is-app')) return;
     var p = location.pathname;
-    var active = 'home';
-    if (p.indexOf('/tools') !== -1) active = 'tools';
-    else if (p.indexOf('/articles') !== -1 || /^\/(?:hi\/)?guides(?:\/|$)/.test(p)) active = 'articles';
-    else if (p.indexOf('/shield') !== -1) active = 'safety';
-    else if (p.indexOf('/learn') !== -1 || p.indexOf('/formulas') !== -1 || p.indexOf('/chemistry') !== -1 || p.indexOf('/physics') !== -1) active = 'formulas';
-    var el = document.querySelector('#app-bottom-nav [data-nav="' + active + '"]');
-    if (el) el.classList.add('active');
+    // Match complete route segments; an unrelated route has no active tab.
+    var route = p.toLowerCase().replace(/^\/hi(?=\/|$)/, '').replace(/\/index\.html$/, '/').replace(/\/+$/, '') || '/';
+    var isGuidePost = !!document.querySelector('.post-hero') && !!document.querySelector('.post-wrap');
+    var active = null;
+    if (route === '/') active = 'home';
+    else if (/^\/tools(?:\/|$)/.test(route)) active = 'tools';
+    else if (/^\/shield(?:\/|$)/.test(route)) active = 'safety';
+    else if (/^\/(?:guides|articles)(?:\/|$)/.test(route)) active = 'articles';
+    else if (isGuidePost && /^\/cyber-security(?:\/|$)/.test(route)) active = 'safety';
+    else if (isGuidePost && /^\/(?:learn|ai-future|technology|apps-and-internet)(?:\/|$)/.test(route)) active = 'articles';
+    else if (/^\/(?:learn|formulas|chemistry|physics|all-physics-formulas|class-(?:9|10|11|12)|competitive)(?:\/|$)/.test(route)) active = 'formulas';
+    var navItems = document.querySelectorAll('#app-bottom-nav [data-nav]');
+    navItems.forEach(function (item) {
+      var selected = active !== null && item.getAttribute('data-nav') === active;
+      item.classList.toggle('active', selected);
+      if (selected) item.setAttribute('aria-current', 'page');
+      else item.removeAttribute('aria-current');
+    });
 
     // Legal and support pages use the standard app header, not the post reader.
     if (/^\/(?:hi\/)?(?:about|contact|privacy-policy|terms|disclaimer|dmca|delete-account)(?:\/|$)/i.test(p) || document.querySelector('.legal-shell')) return;

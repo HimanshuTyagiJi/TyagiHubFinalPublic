@@ -44,6 +44,22 @@ function _tcIsNativeAppInbox() {
     /TyagiHubApp/i.test(navigator.userAgent || ''));
 }
 
+// Keep the first eligible visit timestamp across app restarts and browser reloads.
+function _tcPublicNotificationStart() {
+  const nativeInbox = _tcIsNativeAppInbox();
+  const key = nativeInbox ? 'th_native_inbox_since' : 'th_notif_subscribed_at';
+  let since = Number(localStorage.getItem(key)) || 0;
+  if (!since && (nativeInbox || (typeof Notification !== 'undefined' && Notification.permission === 'granted'))) {
+    // Migrate existing app readers from their last known read/clear time; a new installation starts now.
+    since = nativeInbox
+      ? Math.max(Number(localStorage.getItem('tc_last_read_time')) || 0,
+                 Number(localStorage.getItem('tc_cleared_at')) || 0) || Date.now()
+      : Date.now();
+    localStorage.setItem(key, String(since));
+  }
+  return since;
+}
+
 function _tcEscapeNotif(str) {
   if (!str) return '';
   return String(str).replace(/[&<>'"]/g, tag => ({
@@ -58,13 +74,15 @@ window.renderNotifications = async function() {
   const isDropdownOpen = panel && (panel.style.display === "block");
 
   const notifMap = new Map();
+  const publicStart = _tcPublicNotificationStart();
 
   // 1. Fetch saved push notifications from IndexedDB
   if (typeof idbKeyval !== "undefined") {
     try {
       const saved = (await idbKeyval.get("tc_notifications")) || [];
       saved.forEach(n => {
-        if (n && (n.title || n.body)) {
+        if (n && (n.title || n.body) && (n.type === 'reply' ||
+            (publicStart && new Date(n.time || 0).getTime() >= publicStart))) {
           const key = n.id || (n.title + '_' + (n.time || ''));
           notifMap.set(key, n);
         }
@@ -85,15 +103,9 @@ window.renderNotifications = async function() {
     if (res.ok) {
       const jsonRes = await res.json();
       
-      // Native app inbox shows recent public updates; browser subscriptions retain their existing time filter.
-      let subscribedAt = localStorage.getItem('th_notif_subscribed_at');
-      const nativeInbox = _tcIsNativeAppInbox();
-      if (!nativeInbox && !subscribedAt && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-        subscribedAt = String(Date.now());
-        localStorage.setItem('th_notif_subscribed_at', subscribedAt);
-      }
-      if (nativeInbox || subscribedAt) {
-        const subTime = nativeInbox ? 0 : (Number(subscribedAt) || 0);
+      // Ignore all public updates published before the first eligible visit or subscription.
+      if (publicStart) {
+        const subTime = publicStart;
         const updates = jsonRes.updates || [];
         updates.forEach(u => {
           const uTime = u.time ? new Date(u.time).getTime() : 0;
@@ -220,6 +232,7 @@ document.addEventListener("click", function (e) {
 });
 
 document.addEventListener("DOMContentLoaded", function() {
+  _tcPublicNotificationStart();
   if (_tcIsNativeAppInbox()) {
     // Refresh when the user returns to the app and periodically while it is visible.
     let lastRefresh = 0;
@@ -313,6 +326,11 @@ window._tcInitPush = async function(requestPermission = false) {
   if (window.OneSignalDeferred) {
     window.OneSignalDeferred.push(async function(OneSignal) {
       await OneSignal.User.PushSubscription.optIn();
+      if (!_tcIsNativeAppInbox() && OneSignal.User.PushSubscription.optedIn &&
+          !Number(localStorage.getItem('th_notif_subscribed_at'))) {
+        localStorage.setItem('th_notif_subscribed_at', String(Date.now()));
+        renderNotifications();
+      }
       
       if (window.tcCurrentUser && window.tcCurrentUser.id) {
         await OneSignal.login(window.tcCurrentUser.id);

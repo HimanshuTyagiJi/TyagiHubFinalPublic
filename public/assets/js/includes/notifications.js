@@ -18,7 +18,7 @@ window.toggleNotificationDropdown = function(e) {
       }
       // Mark all current notifications as seen when opening dropdown
       localStorage.setItem("tc_last_read_time", Date.now().toString());
-      document.querySelectorAll(".tc-notif-badge-class").forEach(b => b.style.display = "none");
+      document.querySelectorAll(".tc-notif-badge-class").forEach(b => b.style.setProperty("display", "none", "important"));
       renderNotifications();
     } else {
       panel.style.display = "none";
@@ -34,7 +34,7 @@ window.clearNotifications = async function(e) {
   const now = Date.now().toString();
   localStorage.setItem("tc_cleared_at", now);
   localStorage.setItem("tc_last_read_time", now);
-  document.querySelectorAll(".tc-notif-badge-class").forEach(b => b.style.display = "none");
+  document.querySelectorAll(".tc-notif-badge-class").forEach(b => b.style.setProperty("display", "none", "important"));
   renderNotifications();
 };
 
@@ -154,12 +154,13 @@ window.renderNotifications = async function() {
   if (unreadCount > 0 && !isDropdownOpen) {
     const countText = unreadCount > 9 ? "9+" : unreadCount.toString();
     badges.forEach(b => {
-      b.style.display = "inline-block";
-      b.innerText = countText;
+      b.textContent = countText;
+      b.style.setProperty("display", "inline-flex", "important");
+      b.setAttribute("aria-label", unreadCount + " unread notifications");
     });
   } else {
     badges.forEach(b => {
-      b.style.display = "none";
+      b.style.setProperty("display", "none", "important");
     });
   }
 
@@ -185,7 +186,7 @@ window.renderNotifications = async function() {
       }
     }
 
-    const isUnread = lastReadTime > 0 && new Date(n.time || 0).getTime() > lastReadTime;
+    const isUnread = new Date(n.time || 0).getTime() > lastReadTime;
     const isReply = n.type === 'reply';
     const isFormula = n.type === 'formula';
     let iconSvg = '';

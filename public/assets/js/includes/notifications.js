@@ -38,6 +38,12 @@ window.clearNotifications = async function(e) {
   renderNotifications();
 };
 
+// The Android WebView uses native push; its in-app inbox does not depend on Web Push permission.
+function _tcIsNativeAppInbox() {
+  return !!(window.TyagiHubAppBridge || window.Android ||
+    /TyagiHubApp/i.test(navigator.userAgent || ''));
+}
+
 function _tcEscapeNotif(str) {
   if (!str) return '';
   return String(str).replace(/[&<>'"]/g, tag => ({
@@ -79,14 +85,15 @@ window.renderNotifications = async function() {
     if (res.ok) {
       const jsonRes = await res.json();
       
-      // A. Add live site updates ONLY if user is subscribed AND post is newer than subscription time
+      // Native app inbox shows recent public updates; browser subscriptions retain their existing time filter.
       let subscribedAt = localStorage.getItem('th_notif_subscribed_at');
-      if (!subscribedAt && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      const nativeInbox = _tcIsNativeAppInbox();
+      if (!nativeInbox && !subscribedAt && typeof Notification !== 'undefined' && Notification.permission === 'granted') {
         subscribedAt = String(Date.now());
         localStorage.setItem('th_notif_subscribed_at', subscribedAt);
       }
-      if (subscribedAt) {
-        const subTime = Number(subscribedAt) || 0;
+      if (nativeInbox || subscribedAt) {
+        const subTime = nativeInbox ? 0 : (Number(subscribedAt) || 0);
         const updates = jsonRes.updates || [];
         updates.forEach(u => {
           const uTime = u.time ? new Date(u.time).getTime() : 0;
@@ -212,6 +219,18 @@ document.addEventListener("click", function (e) {
 });
 
 document.addEventListener("DOMContentLoaded", function() {
+  if (_tcIsNativeAppInbox()) {
+    // Refresh when the user returns to the app and periodically while it is visible.
+    let lastRefresh = 0;
+    const refreshInbox = function() {
+      if (document.visibilityState === 'hidden' || Date.now() - lastRefresh < 5000) return;
+      lastRefresh = Date.now();
+      renderNotifications();
+    };
+    document.addEventListener('visibilitychange', refreshInbox);
+    window.addEventListener('focus', refreshInbox);
+    setInterval(refreshInbox, 60000);
+  }
   if (typeof idbKeyval !== "undefined") {
     renderNotifications();
   } else {

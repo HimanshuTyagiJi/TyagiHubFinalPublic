@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tyagihub.in",
+      "sha256_cert_fingerprints": [
+        "03:A6:50:25:65:D6:50:E8:3B:B1:A3:DE:C2:3D:9A:14:09:D9:CC:3E:0A:60:83:E9:30:C7:B1:B9:10:68:56:14"
+      ]
+    }
+  }
+]
